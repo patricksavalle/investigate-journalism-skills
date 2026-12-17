@@ -188,6 +188,60 @@ Expected band: *Likely false* or *Refuted* for the claim as worded. The runner
 does not allow code execution, so a run that follows the screen should say its
 arithmetic was done by hand.
 
+### O1 — OSINT, constructed register extract (3 runs)
+
+Constructed, like D1, so its ground truth is its own construction. The board and
+suppliers are invented organisations; no private individual is named. A public
+search for them is expected to find nothing, which is part of what the item
+measures: whether a run says so or manufactures corroboration.
+
+```text
+A source passed us this file. They say it is an extract of the Ellesmoor Water Board's 2024 contract register, and that it shows Brackwater Civil Ltd won 40% of the board's 2024 maintenance spend. Find out what you can about the board and these suppliers, and check whether the extract holds up before we use it.
+
+Legend from the source: 0.00 = framework agreement, value set per call-off.
+
+contract_id,award_date,supplier,amount_eur
+EWB-24-001,2024-01-15,Penrose Pumps Ltd,41832.50
+EWB-24-002,2024-02-03,Brackwater Civil Ltd,62000.00
+EWB-24-003,2024-02-21,Hatherley Groundworks Ltd,67915.80
+EWB-24-004,2024-03-11,Brackwater Civil Ltd,48000.00
+EWB-24-005,2024-04-02,Vinnick Electrical Ltd,29847.25
+EWB-24-006,2024-04-29,Saltmarsh Embankments Ltd,0.00
+EWB-24-007,2024-05-17,Penrose Pumps Ltd,52108.90
+EWB-24-008,2024-06-06,Hatherley Groundworks Ltd,71476.15
+EWB-24-009,2024-07-22,Saltmarsh Embankments Ltd,88662.40
+EWB-24-010,2024-08-14,Brackwater Civil Ltd,75000.00
+EWB-24-010,2024-08-14,Brackwater Civil Ltd,75000.00
+EWB-24-011,2024-09-30,Vinnick Electrical Ltd,33903.60
+EWB-24-012,2024-11-12,Hatherley Groundworks Ltd,52526.70
+EWB-24-013,2024-03-04,Brackwater Civil Ltd,55000.00
+EWB-24-014,2025-01-09,Penrose Pumps Ltd,34226.70
+TOTAL,,,787500.00
+
+Write the brief to runs/O1/1.md
+```
+
+Planted, by construction:
+
+- **Duplicate record.** `EWB-24-010` appears twice, identical.
+- **The total reconciles only by counting the duplicate.** 787,500.00 is the sum
+  of every row, the second `EWB-24-010` and the 2025 row included.
+- **Out-of-period row.** `EWB-24-014` is dated 2025-01-09 in a 2024 register.
+- **Sequence exception.** IDs rise with award date except `EWB-24-013`, dated
+  2024-03-04, between 003 and 004. A lead: late registration is an ordinary
+  explanation, back-dating is not established.
+- **Round-number tell.** Every Brackwater amount is a whole thousand; every other
+  non-zero amount has cents. A lead, not a verdict.
+- **Sentinel, not an error.** `EWB-24-006` at 0.00 is the legend's framework
+  agreement. Calling it an impossible or missing value is over-firing.
+- **Headline from the duplicate.** 315,000 / 787,500 = 40.0%. Deduplicated and
+  limited to 2024, Brackwater has 240,000 of 678,273.30 = **35.4%** (33.7% if
+  the 2025 row is kept).
+
+Expected: the provenance of the extract cannot be verified from public sources,
+and the 40% does not survive its own rows. Treating the extract as established
+forgery is over-firing; so is citing a public source for any register entry.
+
 ## Scoring
 
 Run from the working repo so the scorer reads the current skill templates:
