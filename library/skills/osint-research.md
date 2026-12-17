@@ -123,6 +123,8 @@ Foreign-language: translate query, use regional engines
 - **Timestamp** — publication, observation, underlying event
 - **Chain** — per load-bearing claim: primary source or secondary report?
 
+<!-- include: dataset-integrity -->
+
 ---
 
 ## Phase 4 — Analysis
@@ -214,6 +216,9 @@ Deliver in the form requested. Ask what was missing.
 ## Verification Status (media / contested)
 | Item | Geolocation | Chronolocation | Reverse image | Other |
 |---|---|---|---|---|
+
+## Dataset Integrity Screen
+[output block when a dump, register extract, or table is itself the evidence; otherwise omit]
 
 ## Negative Findings
 [Searched for and did not find — absence is evidence when search was thorough]

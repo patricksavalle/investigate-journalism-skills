@@ -165,6 +165,7 @@ After adjustment, certainty: **High / Moderate / Low / Very Low**. State which, 
 | Surrogate treated as hard outcome | Proxy ≠ thing of interest |
 | Cohort selected on dependent variable | Selection effect as finding |
 | Base rate ignored | Conditional probabilities misread |
+| Raw data load-bearing but not integrity-screened | Reported numbers rest on the source's own word; run the Dataset Integrity screen below |
 
 **3c-1. Quantified effect decomposition.** For any claim expressed as a percentage, rate, ratio, risk, hazard, odds, increase, decrease, benefit, or harm, write the decomposition before classification:
 
@@ -186,6 +187,8 @@ Never treat relative risk reduction as absolute risk reduction. Never translate 
 - **Replication:** independent data, samples, labs, populations, instruments, or teams test the same claim.
 
 State: reproduced / not reproducible / replication attempted / replicated / single-study / mixed / failed / field has known crisis (psychology, nutrition epidemiology, preclinical cancer). Discount accordingly. A peer-reviewed but unreproduced paper remains provisional; a reproducible preprint may carry more scientific warrant than a prestigious unreproducible publication.
+
+<!-- include: dataset-integrity -->
 
 ---
 
@@ -355,7 +358,7 @@ Examples:
 ### C1: [short label]
 - **Type:** [Phase 1]
 - **Demarcation:** [falsifiable? pseudoscience signatures?]
-- **Evidence:** tier + GRADE adjustments + replication + statistical flags
+- **Evidence:** tier + GRADE adjustments + replication + statistical flags + Dataset Integrity screen (when raw data is load-bearing)
 - **Causal status (if relevant):** Bradford Hill summary; reverse-causation status; alternatives ruled out
 - **Bayesian context:** prior, strongest alternative, likelihood ratio direction
 - **Source quality:** provenance tier, transparency, COIs
