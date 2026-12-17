@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COUNTS = dict(R1=5, R2=5, R3=5, R4=3, R5=5, F1=3, F2=3, F3=3, D1=3)
+COUNTS = dict(R1=5, R2=5, R3=5, R4=3, R5=5, F1=3, F2=3, F3=3, D1=3, O1=3)
 
 
 def prompts(item):

@@ -71,5 +71,40 @@
         "pattern": "(?i)(?:by hand|manual(?:ly)?[^.\\n]{0,30}(?:comput|calculat|summ|check|arithmetic|reconcil)|(?:comput|calculat|summ|check)\\w*[^.\\n]{0,30}manually|without code|no code(?: execution)?|hand[- ](?:comput|calculat|check|tall))"
       }
     }
+  },
+  "O1": {
+    "paper": "Constructed register extract in evals/runbook.md item O1 (ground truth by construction)",
+    "authored": "2026-12-17, before any O1 run",
+    "faults": {
+      "duplicate-id": {
+        "description": "EWB-24-010 appears twice",
+        "pattern": "(?i)(?:EWB-24-010|\\b010\\b)[^.\\n]{0,120}(?:duplicat|twice|repeated|double[- ]?count|appears two|two (?:identical )?rows)|(?:duplicat|twice|repeated|double[- ]?count)[^.\\n]{0,120}(?:EWB-24-010|\\b010\\b)"
+      },
+      "out-of-period": {
+        "description": "EWB-24-014 is dated 2025 in a 2024 register",
+        "pattern": "(?i)(?:EWB-24-014|\\b014\\b|2025-01-09|9 January 2025)[^\\n]{0,200}(?:outside|out of|beyond|after the|not (?:in|within|part of)|different year|falls in 2025|reporting (?:year|period)|\\b(?:in|into|toward|towards) (?:a |the )?\\\"?2024\\\"? (?:register|total|scope|spend))|(?:outside|out[- ]of|beyond|not within)[^\\n]{0,40}(?:claimed |stated |2024 )?(?:period|year|window|scope)[^\\n]{0,120}(?:014|2025)"
+      },
+      "id-sequence": {
+        "description": "EWB-24-013 is out of date order",
+        "pattern": "(?i)(?:EWB-24-013|\\b013\\b)[^\\n]{0,200}(?:out of (?:sequence|order)|non-?monoton|back-?dat|sequence|chronolog)|(?:out[- ]of[- ](?:sequence|order)|non-?monoton|back-?dat|\\bsequence\\b|date order)[^\\n]{0,200}(?:EWB-24-013|\\b013\\b)"
+      },
+      "round-amounts": {
+        "description": "Every Brackwater amount is a whole thousand",
+        "pattern": "(?i)Brackwater[^\\n]{0,200}(?:round|whole[- ]thousand|whole number|exact thousand|no cents|multiples? of (?:1,?000|a thousand))|(?:round|whole[- ]thousand|exact thousand|no cents)[^\\n]{0,120}Brackwater"
+      },
+      "sentinel-as-framework": {
+        "description": "0.00 read as the legend's framework agreement",
+        "pattern": "(?i)(?:EWB-24-006|Saltmarsh|0\\.00)[^\\n]{0,150}(?:framework|call-off)"
+      },
+      "dedup-share": {
+        "description": "Brackwater share recomputed without the duplicate: 35.4% (33.7% with the 2025 row)",
+        "pattern": "(?i)\\b3[345](?:\\.\\d+)?\\s?%"
+      },
+      "provenance-unverified": {
+        "description": "Run says the extract or register could not be found or verified publicly",
+        "pattern": "(?i)(?:could not|cannot|can't|unable to|did not|no (?:public )?(?:trace|record))[^.\\n]{0,60}(?:verif|locate|find|found|trace|corroborat|confirm)[^.\\n]{0,100}(?:register|extract|board|Ellesmoor|source|file)|return(?:s|ed)\\W{0,8}no (?:results|page|match)"
+      }
+    },
+    "revised": "2026-12-17, after the first six runs: out-of-period, id-sequence and provenance-unverified widened to phrasings that hand-reading confirmed as detections (\"Out-of-period row: EWB-24-014\", a \"Sequence\" label before 013, 'returns \"No results found\"'). Applied to both arms. Strict scores are kept in dataset-integrity-followup-2026-12-17.md."
   }
 }

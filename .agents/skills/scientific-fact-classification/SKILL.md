@@ -255,7 +255,7 @@ The screen produces **leads, not verdicts**. Keep two layers apart:
 - First-digit (Benford) distribution applies only to naturally spanning counts — populations, expenses, areas, sizes — that cross several orders of magnitude. It is a flag, not a fraud test; fixed-range assignments, small samples, and man-made ID schemes should not be screened this way.
 - Terminal-digit heaping in hand-entered or measured values: human-recorded columns often cluster on 0 and 5 or on round numbers, while the last digits of values recorded with spare precision should be near-uniform.
 - Rounding reconciliation: reported means, totals, or rates that are incompatible with the precision of their inputs — for example, a mean of integer responses that no whole-number total for the stated n can produce.
-- State n and the test used for every digit check. Below a few hundred values, sizeable deviations from the expected frequencies are routine noise.
+- State n and the test used for every digit check. Small samples make modest deviations routine noise, not extreme ones: when nearly every value ends in 0 or 5, compute how likely that is under the expected distribution instead of skipping the check.
 
 ### 5. Fabrication and process tells
 
