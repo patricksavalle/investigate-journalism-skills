@@ -60,6 +60,9 @@ OPTIONAL_SECTIONS = {
     # fallacy-...: "Sources & Warrants [Include only when empirical evidence or
     # outside sources were invoked.]"
     "fallacy-bias-and-manipulation-analysis": {"Sources & Warrants"},
+    # osint-research: "Dataset Integrity Screen [output block when a dump,
+    # register extract, or table is itself the evidence; otherwise omit]"
+    "osint-research": {"Dataset Integrity Screen"},
 }
 
 # Verdict vocabularies, quoted from each skill's own verdict table. The list
