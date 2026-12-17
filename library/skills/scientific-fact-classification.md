@@ -1,6 +1,6 @@
 ---
 name: scientific-fact-classification
-description: "A structured framework for AI agents to weigh, recognise, and classify claims along the spectrum from objective fact to assumption, opinion, conjecture, and unfalsifiable belief — and to specify the conditions under which a claim qualifies as scientifically warranted. Use whenever the task involves separating facts from assumptions, judging the evidential status of a claim, deciding whether something is 'objective', auditing reasoning for unsupported leaps, or assigning a calibrated confidence level to a statement."
+description: "Determine what an empirical claim or statistic actually supports. Use when rival interpretations of the same data conflict and the question is which reading is warranted. Start here even if the exact figure or original table must still be requested. Classify claims from fact to assumption, opinion or conjecture; assess evidential strength and uncertainty. For critique of a specific paper's methods use peer-review."
 version: 1.0
 aligned: 2026-05-26
 ---

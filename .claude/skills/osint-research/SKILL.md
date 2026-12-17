@@ -43,6 +43,8 @@ OSINT collection without truth-seeking discipline produces dossiers, not intelli
 - **Rule 6** (bias self-audit) — enforced in `## Self-Audit`.
 - **Rule 7** (minimum search volumes) — Phase 2 specifies Quick 5–15 / Standard 15–40 / Deep 40–100+.
 - **Rule 8** (hostility check on sources) — Phase 4 Admiralty rates source reliability; supplement with explicit funding / alignment / mandate where load-bearing.
+- **Rule 8a** (quantified effects) — For a quantitative comparison, report available event counts and group sizes, baseline and comparison risks, absolute difference, relative measure, population, timeframe and uncertainty. Flag missing inputs; a relative effect alone cannot carry the conclusion.
+- **Rule 8c** (causal direction) — Before accepting causal language, explain how the design, timing or direct tests address reverse causation. If the reverse direction remains plausible, report association or hypothesis only.
 - **Rule 9** (interactive refinement: user contributions are inputs, not warrants) — when the user volunteers identifiers, attribution claims, or context about the target ("this account is actually run by X"), label `(user-supplied — unverified)` and treat as a hypothesis to verify via Admiralty-graded findings, never as established attribution.
 - **Rule 10** (objective report voice) — write the brief as a standalone finding on the target or question, with no requester references in the report prose.
 

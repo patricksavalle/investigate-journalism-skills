@@ -1,6 +1,6 @@
 ---
 name: intuitive-thinking
-description: Micro-skill for recording gut feelings, hunches, anomaly signals, and "something feels off" reactions as pre-evidence hypotheses before article review, investigations, OSINT, claim audits, rhetoric audits, peer review, scientific fact classification, or belief revision. Use only as a Phase 0 hunch register; intuition may guide tests and searches but never supports a verdict.
+description: "Turn a still-unformed hunch into a checkable question. Use as the entry point when the person cannot yet say what observation to test. If they already identify a concrete discrepancy and want an event explained, investigative-reasoning owns the task. Intuition is never evidence."
 version: 0.3
 aligned: 2026-06-05
 ---

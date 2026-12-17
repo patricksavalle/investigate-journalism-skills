@@ -18,6 +18,9 @@ jobs:
       - name: Validate skill library
         run: python scripts/validate-skills.py
 
+      - name: Eval runner failure and artifact handling
+        run: python evals/test_run.py
+
       - name: Scorer self-test
         run: python evals/score.py selftest
 

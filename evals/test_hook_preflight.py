@@ -239,23 +239,26 @@ the scorer hard-fails.
 ]
 
 
-def invoke(hook: Path, text: str, workdir: Path, tools: tuple[str, ...] = ()) -> bool:
-    """Run the hook on a one-turn transcript; True if it blocked the stop."""
+def invoke(hook: Path, text: str, workdir: Path, tools: tuple[str, ...] = ()) -> str:
+    """Run the hook on a one-turn fixture in the selected runtime format."""
     transcript = workdir / "t.jsonl"
     blocks: list[dict] = [
         {"type": "tool_use", "name": name, "input": {}} for name in tools
     ]
     blocks.append({"type": "text", "text": text})
-    transcript.write_text(
-        "\n".join(
-            json.dumps(x)
-            for x in (
-                {"type": "user", "message": {"content": "do the thing"}},
-                {"type": "assistant", "message": {"content": blocks}},
-            )
-        ),
-        encoding="utf-8",
-    )
+    if hook.parent.parent.name == ".codex":
+        records = [{"type": "response_item", "payload": {"type": "message", "role": "user",
+                    "content": [{"type": "input_text", "text": "do the thing"}]}}]
+        for name in tools:
+            assert name == "WebSearch", name
+            records.append({"type": "response_item", "payload": {
+                "type": "web_search_call", "status": "completed"}})
+        records.append({"type": "response_item", "payload": {"type": "message",
+            "role": "assistant", "channel": "final", "content": [{"type": "output_text", "text": text}]}})
+    else:
+        records = [{"type": "user", "message": {"content": "do the thing"}},
+                   {"type": "assistant", "message": {"content": blocks}}]
+    transcript.write_text("\n".join(map(json.dumps, records)), encoding="utf-8")
     payload = json.dumps(
         {"transcript_path": str(transcript), "stop_hook_active": False}
     )
@@ -265,14 +268,32 @@ def invoke(hook: Path, text: str, workdir: Path, tools: tuple[str, ...] = ()) ->
         capture_output=True,
         text=True,
     )
-    if proc.stderr.strip():
-        print(f"       stderr: {proc.stderr.strip()[:200]}")
-    return '"decision":"block"' in (proc.stdout or "").replace(" ", "")
+    return decision(proc)
+
+
+def decision(proc):
+    if proc.returncode or proc.stderr.strip():
+        return "error"
+    if not proc.stdout.strip():
+        return "allow"
+    try:
+        result = json.loads(proc.stdout)
+    except ValueError:
+        return "error"
+    return "block" if isinstance(result, dict) and result.get("decision") == "block" else "error"
 
 
 def main(argv: list[str]) -> int:
     hooks = [Path(a).resolve() for a in argv[1:]] or HOOKS
     failures = 0
+    for code, stdout, stderr, expected in [
+        (0, "", "", "allow"), (0, '{"decision" : "block"}', "", "block"),
+        (0, "", "internal error", "error"), (7, "", "", "error"),
+        (0, "invalid", "", "error"), (0, "{}", "", "error")
+    ]:
+        if decision(subprocess.CompletedProcess([], code, stdout, stderr)) != expected:
+            raise AssertionError(f"incorrect regression oracle for {code, stdout, stderr}")
+
     with tempfile.TemporaryDirectory() as td:
         workdir = Path(td)
         for hook in hooks:
@@ -284,10 +305,10 @@ def main(argv: list[str]) -> int:
                 name, text, must_block = case[:3]
                 tools = case[3] if len(case) > 3 else ()
                 blocked = invoke(hook, text, workdir, tools)
-                ok = blocked == must_block
+                ok = blocked == ("block" if must_block else "allow")
                 failures += not ok
                 mark = "ok  " if ok else "FAIL"
-                print(f"  {mark} blocked={blocked!s:5} want={must_block!s:5}  {name}")
+                print(f"  {mark} decision={blocked:5} want={must_block!s:5}  {name}")
     print(
         "hook preflight: pass"
         if not failures

@@ -142,13 +142,73 @@ well-calibrated, its expected detection rate is ~0.35, and three separate paid
 comparisons against it this session returned "within noise". R5 sits at 0.743 with
 four of seven questions unanimous.
 
+## Running batches and checking skill changes
+
+Run `python evals/run.py R1` (or the existing `sh evals/run.sh R1`).
+The runner checks out one fixed HEAD per worker. Commit skill changes first
+when measuring them with this runner. A batch publishes to a fresh directory
+under `evals/runs/`; set `OUTDIR` to a new name for a rerun. The manifest
+records the commit and each worker's outcome. Only complete batches contain
+scoreable reports and a metadata table. A failed batch returns nonzero.
+The agent must write the requested report; a chat acknowledgement is not evidence.
+
+For a description change, run `python evals/replay_routes.py evals/runs/routes.json`.
+This requires an authenticated Claude CLI and starts a fresh session per fixture
+with the working skill tree. It observes native Skill tool calls in the first
+turn, records expected and observed selections (including no skill), and
+returns nonzero on any mismatch or execution error. Read mismatches before
+changing descriptions; broadening one skill can steal a sibling's requests.
+
+For quantitative or causal policy changes, run
+`python evals/probe_handoff.py BASE_REF evals/runs/handoff.json`.
+It runs the same fictional materials against the baseline and working skill
+texts. Inspect the raw responses: both the investigation and article review
+must flag the missing absolute context and reject the causal upgrade. The
+paper verdict should assess the study; the article verdict should assess how
+it was reported. The probe explicitly supplies the paper verdict to the
+article reviewer; it checks use of that handoff, not autonomous dispatch.
+These live checks consume model calls and are separate from CI.
+
+First native replay (2026-12-17, Claude CLI 2.1.325): 18/22 first-turn
+matches, zero execution errors. All eight no-skill cases matched. Case 6
+selected intuitive-thinking (expected investigative-reasoning); cases 9, 13
+and 14 selected no skill. This is one run per prompt, not a stable accuracy
+estimate. No descriptions changed. On the synthetic handoff probe, both
+`bdf92e5` and the working skills rejected the causal upgrade and flagged
+missing counts. The new investigation explicitly listed the missing absolute
+difference. One paired example does not establish a general improvement.
+
+Routing follow-up (2026-12-17): after editing five skill descriptions, two
+independent native replays each matched **22/22** with zero execution errors.
+Cases 6, 9, 13 and 14 selected their intended skills both times; all eight
+no-skill cases remained negative. The prompts and expected routes were unchanged.
+These are repeat measurements on the tuning set, not a held-out accuracy estimate.
+
+### Held-out routing check
+
+[Held-out prompts](trigger-heldout.json) were written after the descriptions were
+frozen. Expected routes were set before the first replay. The 22 new prompts
+cover all ten skills (14 positive cases) and eight no-skill cases.
+`python evals/trigger.py check` checks both sets and rejects normalized
+duplicates across them; `emit` still uses only the tuning set.
+
+Run each split to a fresh output file:
+
+```sh
+python evals/replay_routes.py --split tuning evals/runs/tuning-replay.json
+python evals/replay_routes.py --split heldout evals/runs/heldout-replay.json
+```
+
+On 2026-12-17 both splits matched 22/22, with zero execution errors.
+This was one first-turn observation per prompt. Keep the held-out expectations
+fixed. If these cases guide later description edits, treat them as regression
+cases and write another unseen set to measure generalization.
+
 ## What this harness does not do
 
 - **It does not judge whether an analysis is correct.** It measures shape, warrant
   discipline, self-consistency, and symmetry. A perfectly conformant report can be
   wrong.
-- **It does not run the items.** Each run is a full agent session started by hand or by a
-  runner script that does not exist yet.
 - **Two runs may share a blind spot.** `symmetric-adversarial-test.md` already names this
   limit: the loop catches agent-level bias, not corpus-level bias. Reproducibility
   inherits the same ceiling — high agreement can mean a stable method or a stable bias,

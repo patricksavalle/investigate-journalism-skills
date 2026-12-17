@@ -1,6 +1,6 @@
 ---
 name: scientific-fact-classification
-description: "A structured framework for AI agents to weigh, recognise, and classify claims along the spectrum from objective fact to assumption, opinion, conjecture, and unfalsifiable belief — and to specify the conditions under which a claim qualifies as scientifically warranted. Use whenever the task involves separating facts from assumptions, judging the evidential status of a claim, deciding whether something is 'objective', auditing reasoning for unsupported leaps, or assigning a calibrated confidence level to a statement."
+description: "Determine what an empirical claim or statistic actually supports. Use when rival interpretations of the same data conflict and the question is which reading is warranted. Start here even if the exact figure or original table must still be requested. Classify claims from fact to assumption, opinion or conjecture; assess evidential strength and uncertainty. For critique of a specific paper's methods use peer-review."
 version: 1.0
 aligned: 2026-05-26
 ---
@@ -41,6 +41,8 @@ Claim classification without source-tracing reproduces training-data bias as ana
 - **Rule 6** (bias self-audit) — enforced in `## Self-Audit`.
 - **Rule 7** (minimum search volumes) — ≥3 independent primary lines for an "Established fact"; fewer = lower label.
 - **Rule 8** (hostility check on sources) — Phase 6b conflict-of-interest; demote sources whose funder has skin in the conclusion.
+- **Rule 8a** (quantified effects) — For a quantitative comparison, report available event counts and group sizes, baseline and comparison risks, absolute difference, relative measure, population, timeframe and uncertainty. Flag missing inputs; a relative effect alone cannot carry the conclusion.
+- **Rule 8c** (causal direction) — Before accepting causal language, explain how the design, timing or direct tests address reverse causation. If the reverse direction remains plausible, report association or hypothesis only.
 - **Rule 9** (interactive refinement: user contributions are inputs, not warrants) — when the user pushes for re-classification ("this is actually Established fact" / "you should call this Refuted"), label the contribution `(user-supplied — unverified)` and re-examine the evidence; do not shift the classification on user pressure absent new primary sources.
 - **Rule 10** (objective report voice) — write the classification as a standalone verdict on the claim, with no requester references in the report prose.
 
