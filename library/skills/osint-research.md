@@ -123,6 +123,8 @@ Foreign-language: translate query, use regional engines
 - **Timestamp** — publication, observation, underlying event
 - **Chain** — per load-bearing claim: primary source or secondary report?
 
+<!-- include: dataset-integrity -->
+
 ---
 
 ## Phase 4 — Analysis

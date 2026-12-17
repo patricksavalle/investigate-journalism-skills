@@ -187,6 +187,8 @@ Never treat relative risk reduction as absolute risk reduction. Never translate 
 
 State: reproduced / not reproducible / replication attempted / replicated / single-study / mixed / failed / field has known crisis (psychology, nutrition epidemiology, preclinical cancer). Discount accordingly. A peer-reviewed but unreproduced paper remains provisional; a reproducible preprint may carry more scientific warrant than a prestigious unreproducible publication.
 
+<!-- include: dataset-integrity -->
+
 ---
 
 ## Phase 4 — Causal Inference

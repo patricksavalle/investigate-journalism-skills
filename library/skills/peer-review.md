@@ -190,6 +190,8 @@ For animal, primate, clinical, intervention, challenge, toxicity, infection, or 
 
 For any comparative effect claim in epidemiology, clinical work, animal work, policy, safety, efficacy, behavioural outcomes, or model evaluation, write the effect decomposition before grading: counts/events by group, baseline/control risk, comparison/treatment risk, absolute risk difference, relative risk or named ratio, timeframe, population, and uncertainty. Keep ARR/ARI, RRR/relative increase, odds ratio, hazard ratio, and rate ratio separate. A relative-only benefit or harm claim is under-contextualised by default; grade Major when it carries the abstract, conclusion, clinical/policy implication, or media-use hook.
 
+<!-- include: dataset-integrity -->
+
 ## Phase 4 — Citation Verification
 
 Verify the citations most able to change the recommendation:
