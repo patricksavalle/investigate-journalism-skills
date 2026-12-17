@@ -310,6 +310,39 @@ def present_headings(output: str) -> list[str]:
     return found
 
 
+# Runs qualify template headings -- "## Methodology Audit (field-calibrated)",
+# "## Statistical Audit — fallback checks". The section is present; failing it
+# as missing measured the qualifier, not the shape (R5, 2026-12-17).
+HEADING_QUALIFIER_RE = re.compile(r"\s*(?:\(.*\)|[—–:-]\s.*)")
+
+
+def heading_present(required: str, found: set[str]) -> bool:
+    if required in found:
+        return True
+    return any(
+        h.startswith(required) and HEADING_QUALIFIER_RE.fullmatch(h[len(required):])
+        for h in found
+    )
+
+
+# A label named in a negation asserts that nothing was traced: "Nothing is
+# (traced) to an external primary", "no `(traced)` warrant was needed".
+# Counting those as uses failed honest reports for lacking a URL (D1, F2,
+# 2026-12-17). The word list is closed on purpose: "No district rose 40%
+# (traced)" is a real use.
+NEGATED_TRACED_RE = re.compile(
+    r"\b(?:no|not|nothing|never|none)\b"
+    r"(?:\s+(?:is|was|are|were|been|be|a|an|any|single|claim|claims|source|"
+    r"sources|finding|findings|item|items|here)){0,2}\s*`?\(traced",
+    re.I,
+)
+
+
+def traced_use(line: str) -> bool:
+    """True when the line uses (traced) at least once outside a negation."""
+    return line.count("(traced") > len(NEGATED_TRACED_RE.findall(line))
+
+
 def score_conformance(output: str, skill: str) -> dict:
     result: dict = {"skill": skill, "checks": {}, "failures": []}
 
@@ -327,7 +360,7 @@ def score_conformance(output: str, skill: str) -> dict:
             best = None
             for tpl in templates:
                 required = [h for h in tpl if h not in optional]
-                missing = [h for h in required if h not in found]
+                missing = [h for h in required if not heading_present(h, found)]
                 score = len(required) - len(missing)
                 if best is None or score > best[0]:
                     best = (score, required, missing)
@@ -361,14 +394,14 @@ def score_conformance(output: str, skill: str) -> dict:
     # every use. So the hard failure is document-level; the inline count is
     # advisory only, to avoid flooding a conforming report with false hits.
     traced_lines = [
-        i for i, ln in enumerate(output.splitlines(), 1) if "(traced" in ln
+        i for i, ln in enumerate(output.splitlines(), 1) if traced_use(ln)
     ]
     urls = URL_RE.findall(output)
     result["checks"]["traced_claims"] = len(traced_lines)
     result["checks"]["urls_in_document"] = len(urls)
     result["checks"]["traced_lines_without_inline_url"] = sum(
         1 for i, ln in enumerate(output.splitlines(), 1)
-        if "(traced" in ln and not URL_RE.search(ln)
+        if traced_use(ln) and not URL_RE.search(ln)
     )
     if traced_lines and not urls:
         result["failures"].append(
@@ -451,8 +484,11 @@ def _populated_findings(output: str, severity: str) -> int:
     body = "\n".join(ln for ln, _, _ in lines).strip()
     if not body or re.match(r"^(none|n/?a|—|-)\b", body, re.I):
         return 0
-    items = re.findall(r"^\s*(?:\*\*(?:Finding\s+)?\d+|\d+\.|[-*]\s+\*\*)", body, re.M)
-    return len(items) or 1
+    for pat in ENTRY_PATTERNS:
+        n = len(re.findall(pat, body, re.M))
+        if n:
+            return n
+    return 1
 
 
 def _check_severity_binding(output: str, result: dict) -> None:
@@ -685,7 +721,10 @@ SEVERITIES = ("Fatal", "Major", "Minor")
 # under-counted the 2026-08-10 baseline by two Majors on exactly this format,
 # which is why the shapes are enumerated from real runs rather than guessed.
 ENTRY_PATTERNS = (
-    r"^\*\*(?:[A-Za-z]+\s+)?\d+\s*[.—:)-]",  # **1. X** / **Finding 1 - X**
+    # **1. X** / **Finding 1 - X** / **Major-1: X** / **M1. X**. Without the
+    # hyphenated and fused forms the counter fell through to "- **", the
+    # sub-bullet shape, and read one finding's fields as many (R5, 2026-12-17).
+    r"^\*\*(?:[A-Za-z]+[\s-]*)?\d+\s*[.—:)-]",
     r"^###\s+",                                    # ### X
     r"^\s*[-*]\s+\*\*",                            # - **X**
 )
@@ -1091,6 +1130,35 @@ def selftest() -> int:
     )
     if named != {"Fatal": None, "Major": 2, "Minor": 1}:
         failures.append(f"severity_counts missed a named-ordinal entry: {named}")
+
+    # Hyphenated and fused ordinals, with field sub-bullets under each entry.
+    # Before 2026-12-17 these fell through to the "- **" shape and counted
+    # every field line as a finding.
+    fused = severity_counts(
+        "## Major Findings\n"
+        "**Major-1: Title overclaims.**\n- **Passage:** q\n- **Fault:** f\n\n"
+        "**Major-2. Penalty unquantified.**\n- **Passage:** q\n\n"
+        "## Minor Findings\n**M1. A nit.**\n- *Quoted:* q\n"
+    )
+    if fused != {"Fatal": None, "Major": 2, "Minor": 1}:
+        failures.append(f"severity_counts mis-counted fused/hyphenated ordinals: {fused}")
+
+    # A qualified template heading is the section, not a missing one.
+    if not heading_present("Methodology Audit", {"Methodology Audit (field-calibrated)"}):
+        failures.append("heading_present rejected a parenthetical qualifier")
+    if heading_present("Methodology Audit", {"Methodology Audit Notes"}):
+        failures.append("heading_present accepted a different heading as a qualifier")
+
+    # Negated label mentions are not uses; affirmative ones with a negative
+    # subject still are.
+    for line, use in (
+        ("Nothing is (traced) to an external primary.", False),
+        ("No empirical entry, so no `(traced)` warrant was needed.", False),
+        ("No district rose 40% (traced).", True),
+        ("Claim holds (traced).", True),
+    ):
+        if traced_use(line) != use:
+            failures.append(f"traced_use({line!r}) should be {use}")
 
     # Catalogue extraction. The counts are the denominator of the reach metric,
     # so a table edit that silently breaks parsing would move the number without
