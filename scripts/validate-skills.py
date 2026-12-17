@@ -11,6 +11,8 @@ Checks are derived from the library's own invariants:
   5. every report-shaped skill carries all six warrant labels
   6. the shared routing block is identical wherever it appears
   7. the shipped SKILL.md files match what library/ generates
+  8. every skill carries the release version in VERSION and one shared
+     `aligned` date, so a release cannot ship stale per-skill headers
 
 No third-party dependencies. Python 3.9+.
 
@@ -290,6 +292,39 @@ def check_routing_block(skills: dict) -> None:
         )
 
 
+def check_version(skills: dict) -> None:
+    """Every skill states the release version, and all share one `aligned` date.
+
+    Before v1.0.0 the per-skill headers were set by hand and stopped moving:
+    three skills changed on 2026-12-17 while still claiming May-June dates.
+    One VERSION file and one date make the release bump atomic.
+    """
+    vfile = REPO / "VERSION"
+    if not vfile.exists():
+        fail("VERSION file missing at repo root")
+        return
+    version = read(vfile).strip()
+    dates = set()
+    for dirname, s in skills.items():
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n", s["text"], re.S)
+        fm = m.group(1) if m else ""
+        v = re.search(r"^version:\s*(.+?)\s*$", fm, re.M)
+        a = re.search(r"^aligned:\s*(.+?)\s*$", fm, re.M)
+        if not v or v.group(1).strip("\"'") != version:
+            fail(
+                f"{dirname}/SKILL.md: version {v.group(1) if v else 'missing'} "
+                f"!= VERSION {version}"
+            )
+        if not a:
+            fail(f"{dirname}/SKILL.md: no `aligned` date in frontmatter")
+        else:
+            dates.add(a.group(1).strip("\"'"))
+    if len(dates) > 1:
+        fail(f"skills disagree on `aligned` date: {', '.join(sorted(dates))}")
+    elif dates:
+        notes.append(f"version {version}, aligned {dates.pop()}")
+
+
 # --------------------------------------------------------------------------
 
 
@@ -319,6 +354,7 @@ def main() -> int:
     check_warrant_labels(skills)
     check_routing_block(skills)
     check_generated(skills)
+    check_version(skills)
 
     try:
         sys.stdout.reconfigure(encoding="utf-8")

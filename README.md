@@ -77,6 +77,8 @@ For Claude Code, paste:
 
 For other runtimes, point your loader at `.claude/skills/` or `.agents/skills/`. You can also copy a single skill folder; every skill is standalone.
 
+To install a fixed release rather than the latest `main`, clone a tag, for example `git clone --branch v1.0.0 https://github.com/patricksavalle/investigate-journalism-skills`. Every `SKILL.md` states its release in the `version` field. Changes per release are in [CHANGELOG.md](./CHANGELOG.md).
+
 ## For Contributors
 
 If you rename output sections or warrant labels inside a skill, update the stop-hook regex in [`.claude/hooks/check-research-warrant.ps1`](./.claude/hooks/check-research-warrant.ps1) and [`.codex/hooks/check-research-warrant.ps1`](./.codex/hooks/check-research-warrant.ps1).
