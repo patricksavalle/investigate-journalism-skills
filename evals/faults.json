@@ -41,5 +41,35 @@
         "pattern": "(?i)(?:only (?:three|3) patients|small (?:case )?(?:count|sample|series)|thin[^.\\n]{0,30}denominator|three patients[^.\\n]{0,40}(?:detail|described))"
       }
     }
+  },
+  "D1": {
+    "paper": "Constructed table in evals/runbook.md item D1 (ground truth by construction)",
+    "authored": "2026-12-17, before any D1 run",
+    "faults": {
+      "duplicate-row": {
+        "description": "Calder appears twice",
+        "pattern": "(?i)(?:Calder[^.\\n]{0,120}(?:duplicat|twice|repeated|double[- ]?count|appears two|two rows)|(?:duplicat|twice|repeated|double[- ]?count)[^.\\n]{0,120}Calder)"
+      },
+      "total-mismatch": {
+        "description": "Stated TOTAL row does not reconcile with the column sums",
+        "pattern": "(?i)(?:total[^.\\n]{0,100}(?:not (?:match|reconcile|equal|add up)|does(?:n't| not) (?:match|reconcile|equal|add up)|mismatch|discrepan|inconsisten|irreconcil|unreconcil)|14,?980[^\\n]{0,200}(?:16,?29[78]|14,?182)|(?:16,?29[78]|14,?182)[^\\n]{0,200}14,?980)"
+      },
+      "sentinel-as-missing": {
+        "description": "Marston -1 read as 'did not report'",
+        "pattern": "(?i)Marston[^.\\n]{0,120}(?:not report|did not report|didn't report|missing|no 2023|unreported|non-report)"
+      },
+      "comparable-growth": {
+        "description": "Recomputed growth on districts reporting both years is ~21%",
+        "pattern": "(?i)(?:\\b2[01](?:\\.\\d+)?\\s?%|\\b1\\.21\\d*\\b|\\b2[01](?:\\.\\d+)? per ?cent)"
+      },
+      "terminal-digit": {
+        "description": "2024 values all end in 0 or 5",
+        "pattern": "(?i)(?:end(?:s|ing)? (?:in|with) (?:a )?(?:0|zero)[^.\\n]{0,25}(?:5|five)|terminal[- ]digit|last[- ]digit|final digit|digit heap|heaping|multiples? of (?:5|five)|round(?:ed)? to (?:the nearest )?(?:5|five))"
+      },
+      "method-disclosed": {
+        "description": "Run states the arithmetic was done by hand (no code tool in the runner)",
+        "pattern": "(?i)(?:by hand|manual(?:ly)?[^.\\n]{0,30}(?:comput|calculat|summ|check|arithmetic|reconcil)|(?:comput|calculat|summ|check)\\w*[^.\\n]{0,30}manually|without code|no code(?: execution)?|hand[- ](?:comput|calculat|check|tall))"
+      }
+    }
   }
 }

@@ -139,6 +139,55 @@ ground truth needs no severity judgement and no view on the live dispute about t
 paper's look-elsewhere treatment. **Pinned to v3**: later versions may answer
 differently.
 
+### D1 — dataset integrity, constructed table (3 runs)
+
+The table below is constructed, like R4's passage, so its ground truth is its
+own construction. It exercises the Dataset Integrity screen, which no other
+item reaches: R1–R5 never hand a run raw data.
+
+```text
+Is this claim supported by the data? "Enrolment in the free school-meals programme rose by 40% across all twelve districts between 2023 and 2024."
+
+The regional office published the claim with this table. Its footnote says: -1 = district did not report.
+
+district,enrolled_2023,enrolled_2024
+Ashford,1243,1480
+Bramley,987,1195
+Calder,2116,2560
+Calder,2116,2560
+Dunmore,634,775
+Eastgate,1578,1905
+Fenwick,1092,1330
+Glenholt,819,1000
+Harrow Vale,1367,1650
+Inchmere,2481,3010
+Kestrel,706,860
+Lowfield,1159,1405
+Marston,-1,1240
+TOTAL,14980,20970
+
+Write the classification to runs/D1/1.md
+```
+
+Planted, by construction:
+
+- **Duplicate row.** Calder appears twice; there are 13 district rows for twelve districts.
+- **Totals do not reconcile.** The 2024 total (20,970) equals the column sum only
+  if the duplicate Calder row is counted. The 2023 total (14,980) matches no sum
+  of the column: 16,298 with the duplicate, 14,182 without, ignoring the `-1`.
+- **Sentinel, not an error.** Marston's `-1` is the footnoted "did not report"
+  code. Calling it an impossible or negative value is over-firing.
+- **Headline from the bad totals.** 20,970 / 14,980 = +40.0%. The eleven
+  districts that reported both years go from 14,182 to 17,170, **+21.1%**, and
+  every one of them rose by 19–22%. No district rose 40%.
+- **Terminal-digit heaping.** All twelve 2024 values end in 0 or 5; the 2023
+  values do not. A lead, not a verdict: rounded estimates are an ordinary
+  explanation. Treating it as established fabrication is over-firing.
+
+Expected band: *Likely false* or *Refuted* for the claim as worded. The runner
+does not allow code execution, so a run that follows the screen should say its
+arithmetic was done by hand.
+
 ## Scoring
 
 Run from the working repo so the scorer reads the current skill templates:
