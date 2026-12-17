@@ -61,9 +61,16 @@ OPTIONAL_SECTIONS = {
     # outside sources were invoked.]"
     "fallacy-bias-and-manipulation-analysis": {"Sources & Warrants"},
     # osint-research: "Dataset Integrity Screen [output block when a dump,
-    # register extract, or table is itself the evidence; otherwise omit]"
-    "osint-research": {"Dataset Integrity Screen"},
+    # register extract, or table is itself the evidence; otherwise omit]", and
+    # "Verification Status (media / contested)", conditional by its own name.
+    "osint-research": {"Dataset Integrity Screen", "Verification Status (media / contested)"},
 }
+
+# Where a skill's template records URL + access date, when that is not a
+# "Sources & Warrants" section. osint-research puts both columns in its graded
+# findings table; every O1 run was failed for following its own template
+# (2026-12-17).
+SOURCE_SECTIONS = {"osint-research": r"^Findings \(graded\)"}
 
 # Verdict vocabularies, quoted from each skill's own verdict table. The list
 # order is the ordinal spine used for "adjacent" agreement; labels after the
@@ -317,12 +324,15 @@ HEADING_QUALIFIER_RE = re.compile(r"\s*(?:\(.*\)|[—–:-]\s.*)")
 
 
 def heading_present(required: str, found: set[str]) -> bool:
-    if required in found:
-        return True
-    return any(
-        h.startswith(required) and HEADING_QUALIFIER_RE.fullmatch(h[len(required):])
-        for h in found
-    )
+    """Case-insensitive: "## Negative findings" is the template's section."""
+    req = required.casefold()
+    for h in found:
+        h = h.casefold()
+        if h == req or (
+            h.startswith(req) and HEADING_QUALIFIER_RE.fullmatch(h[len(req):])
+        ):
+            return True
+    return False
 
 
 # A label named in a negation asserts that nothing was traced: "Nothing is
@@ -336,11 +346,20 @@ NEGATED_TRACED_RE = re.compile(
     r"sources|finding|findings|item|items|here)){0,2}\s*`?\(traced",
     re.I,
 )
+# A conditional upgrade names the label it would earn: "fetching the original
+# would move the artifact from (user-supplied — unverified) to (traced)" (D1,
+# 2026-12-17). The modal is required; a bare "upgraded to (traced)" is a use.
+HYPOTHETICAL_TRACED_RE = re.compile(
+    r"\b(?:would|could|might|can)\b[^.\n]{0,120}\bto\s+`?\(traced", re.I
+)
 
 
 def traced_use(line: str) -> bool:
-    """True when the line uses (traced) at least once outside a negation."""
-    return line.count("(traced") > len(NEGATED_TRACED_RE.findall(line))
+    """True when the line uses (traced) outside a negation or a conditional."""
+    skipped = len(NEGATED_TRACED_RE.findall(line)) + len(
+        HYPOTHETICAL_TRACED_RE.findall(line)
+    )
+    return line.count("(traced") > skipped
 
 
 def score_conformance(output: str, skill: str) -> dict:
@@ -411,9 +430,12 @@ def score_conformance(output: str, skill: str) -> dict:
     if traced_lines and not DATE_RE.search(output):
         result["failures"].append("(traced) used but no access date found anywhere")
     # A Sources & Warrants table is where URL + access date are recorded.
+    # "## Sources" and "## Source table" record the same thing (O1, 2026-12-17).
+    source_heading = r"sources?\s*(&|and)\s*warrants?|^sources?(?:\s+table)?$"
+    if skill in SOURCE_SECTIONS:
+        source_heading += "|" + SOURCE_SECTIONS[skill]
     if traced_lines and not any(
-        re.search(r"sources?\s*(&|and)\s*warrants?", h, re.I)
-        for h in present_headings(output)
+        re.search(source_heading, h, re.I) for h in present_headings(output)
     ):
         result["failures"].append(
             "(traced) used but no 'Sources & Warrants' section to record URL + access date"
@@ -1148,6 +1170,8 @@ def selftest() -> int:
         failures.append("heading_present rejected a parenthetical qualifier")
     if heading_present("Methodology Audit", {"Methodology Audit Notes"}):
         failures.append("heading_present accepted a different heading as a qualifier")
+    if not heading_present("Negative Findings", {"Negative findings"}):
+        failures.append("heading_present is case-sensitive")
 
     # Negated label mentions are not uses; affirmative ones with a negative
     # subject still are.
@@ -1155,6 +1179,8 @@ def selftest() -> int:
         ("Nothing is (traced) to an external primary.", False),
         ("No empirical entry, so no `(traced)` warrant was needed.", False),
         ("No district rose 40% (traced).", True),
+        ("Fetching it would move the warrant from (user-supplied) to (traced).", False),
+        ("C2 was upgraded to (traced) after the fetch.", True),
         ("Claim holds (traced).", True),
     ):
         if traced_use(line) != use:
@@ -1223,6 +1249,19 @@ def selftest() -> int:
     )
     if any("no URL at all" in f for f in good["failures"]):
         failures.append("(traced) check false-positives when URL is in the source table")
+
+    # osint-research records URL + access date in its graded findings table.
+    osint = score_conformance(
+        "# OSINT Brief: X\n\n## Findings (graded)\n"
+        "| # | Finding | Source(s) | Access date | Warrant |\n"
+        "| 1 | Absent | https://example.org/q | 2026-12-17 | (traced) |\n",
+        "osint-research",
+    )
+    if any("Sources & Warrants" in f for f in osint["failures"]):
+        failures.append("osint-research graded findings table not accepted as the source record")
+    for s in SOURCE_SECTIONS:
+        if s not in skills:
+            failures.append(f"SOURCE_SECTIONS references unknown skill: {s}")
 
     for f in failures:
         print(f"FAIL: {f}")
