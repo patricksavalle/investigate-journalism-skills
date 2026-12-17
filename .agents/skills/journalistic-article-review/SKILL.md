@@ -1,8 +1,8 @@
 ---
 name: journalistic-article-review
 description: A standalone orchestrator for reviewing journalistic articles, news reports, investigations, op-eds presented as reporting, newsletters, and media explainers for accuracy, sourcing, framing, omissions, headline-body alignment, quote context, evidentiary support, and public-interest reliability. Use when the user asks to review, audit, fact-check, critique, verify, assess bias in, or evaluate whether a journalistic article is fair, accurate, misleading, well-sourced, or publication-ready. Route underlying scientific papers to peer-review and individual empirical claims to scientific-fact-classification when those layers become load-bearing.
-version: 1.0
-aligned: 2026-06-02
+version: 1.0.0
+aligned: 2026-12-17
 ---
 
 # Journalistic Article Review

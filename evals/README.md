@@ -125,7 +125,7 @@ deciding afterwards what would have counted as success.
 |---|---|---|---|
 | `stage-2b-causal-gate` | One causal-direction gate instead of four differing requirement sets | [`stage-2b-causal-gate.md`](stage-2b-causal-gate.md) | **Measured, not merged.** Safe — F1 3/3, R2 unchanged, R1 agreement rose 0.600→0.800 — but nothing it should improve improved: finding rate 0.375→0.350, and runs naming reverse causation went 3/5→2/5. Retry with a shorter gate |
 | `stage-1-verdict-bridge` | Evidence-state floors on the verdict, keyed on observations rather than the reviewer's own gradings | [`stage-1-verdict-bridge.md`](stage-1-verdict-bridge.md) | Unmeasured. R1 + R5 |
-| `stage-6-rules-8a-8c` | Rules 8a and 8c reach the four skills that implemented neither | [`stage-6-rules-8a-8c.md`](stage-6-rules-8a-8c.md) | Unmeasured. F1, F2, R5 |
+| `stage-6-rules-8a-8c` | Rules 8a and 8c reach the four skills that implemented neither | [`stage-6-rules-8a-8c.md`](stage-6-rules-8a-8c.md) | **Superseded by #7**, which ships 8a and 8c to all eight analytical skills through the shared research-discipline module. Compare wording before deleting the branch |
 | `stage-7-scope-ethics-row` | Scope Phase 6's reporting-defect default to the ethics statement | [`stage-7-scope-ethics-row.md`](stage-7-scope-ethics-row.md) | Unmeasured. Its original justification was retracted; re-justify on its own terms first |
 
 All four are rebased on current `main` and each is one commit ahead, so any of
