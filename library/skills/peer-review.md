@@ -354,6 +354,9 @@ State explicitly what would change the recommendation upward or downward.
 ## Statistical And Causal Audit
 [specialist outputs or fallback checks; quote specific numbers/language; state reverse-causation status for causal claims]
 
+## Dataset Integrity Screen
+[output block when raw or supplementary data is load-bearing; otherwise "raw data not inspected" and why]
+
 ## Sample And Responder Denominators
 | Group | n | Affected/responded | Unaffected/non-responded | Exclusions/missing | Claim language fits denominator? | Severity | Warrant |
 |---|---|---|---|---|---|---|---|

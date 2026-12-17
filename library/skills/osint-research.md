@@ -217,6 +217,9 @@ Deliver in the form requested. Ask what was missing.
 | Item | Geolocation | Chronolocation | Reverse image | Other |
 |---|---|---|---|---|
 
+## Dataset Integrity Screen
+[output block when a dump, register extract, or table is itself the evidence; otherwise omit]
+
 ## Negative Findings
 [Searched for and did not find — absence is evidence when search was thorough]
 
