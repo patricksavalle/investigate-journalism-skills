@@ -239,12 +239,44 @@ the scorer hard-fails.
 ]
 
 
-def invoke(hook: Path, text: str, workdir: Path, tools: tuple[str, ...] = ()) -> str:
-    """Run the hook on a one-turn fixture in the selected runtime format."""
+# Shell-tool records in the two Codex rollout forms. A fetch must count in
+# either form; a script that only reads files must not.
+SHELL_TEXT = """
+# Event Investigation: Pipeline Rupture
+
+## Summary
+- **Verdict:** Hypothesis A stronger
+
+Cui Bono favours the incumbent. The Steelman of B is thin.
+"""
+CODEX_CASES: list[tuple] = [
+    ("native function_call: terminal fetch", SHELL_TEXT, False,
+     ("function_call", "curl -s https://example.org/filing.pdf -o f.pdf")),
+    ("wrapped custom_tool_call: terminal fetch", SHELL_TEXT, False,
+     ("custom_tool_call", 'text(await tools.exec_command({cmd:"curl -s https://example.org/f.pdf"}))')),
+    ("wrapped custom_tool_call: backtick command, no fetch", SHELL_TEXT, True,
+     ("custom_tool_call", "text(await tools.exec_command({cmd:`rg -n Cui .`}))")),
+    ("wrapped custom_tool_call: web fetch", SHELL_TEXT, False,
+     ("custom_tool_call", 'tools.web__run({open:[{ref_id:"https://example.org"}]})')),
+]
+
+
+def invoke(
+    hook: Path, text: str, workdir: Path, tools: tuple[str, ...] = (),
+    call: tuple[str, str] | None = None,
+) -> str:
+    """Run the hook on a one-turn fixture in the selected runtime format.
+
+    `call` is (form, script) for one shell-tool call: "function_call" is the
+    native Codex record, "custom_tool_call" the wrapped-client record whose
+    input is a JS script. The Claude transcript gets the script as a Bash command.
+    """
     transcript = workdir / "t.jsonl"
     blocks: list[dict] = [
         {"type": "tool_use", "name": name, "input": {}} for name in tools
     ]
+    if call:
+        blocks.append({"type": "tool_use", "name": "Bash", "input": {"command": call[1]}})
     blocks.append({"type": "text", "text": text})
     if hook.parent.parent.name == ".codex":
         records = [{"type": "response_item", "payload": {"type": "message", "role": "user",
@@ -253,6 +285,15 @@ def invoke(hook: Path, text: str, workdir: Path, tools: tuple[str, ...] = ()) ->
             assert name == "WebSearch", name
             records.append({"type": "response_item", "payload": {
                 "type": "web_search_call", "status": "completed"}})
+        if call:
+            form, script = call
+            if form == "function_call":
+                payload = {"type": "function_call", "name": "exec_command",
+                           "arguments": json.dumps({"cmd": script})}
+            else:
+                assert form == "custom_tool_call", form
+                payload = {"type": "custom_tool_call", "name": "exec", "input": script}
+            records.append({"type": "response_item", "payload": payload})
         records.append({"type": "response_item", "payload": {"type": "message",
             "role": "assistant", "channel": "final", "content": [{"type": "output_text", "text": text}]}})
     else:
@@ -309,6 +350,13 @@ def main(argv: list[str]) -> int:
                 failures += not ok
                 mark = "ok  " if ok else "FAIL"
                 print(f"  {mark} decision={blocked:5} want={must_block!s:5}  {name}")
+            if hook.parent.parent.name == ".codex":
+                for name, text, must_block, call in CODEX_CASES:
+                    blocked = invoke(hook, text, workdir, (), call)
+                    ok = blocked == ("block" if must_block else "allow")
+                    failures += not ok
+                    mark = "ok  " if ok else "FAIL"
+                    print(f"  {mark} decision={blocked:5} want={must_block!s:5}  {name}")
     print(
         "hook preflight: pass"
         if not failures

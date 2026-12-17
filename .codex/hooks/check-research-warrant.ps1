@@ -37,6 +37,12 @@ try {
                 $entries += @{type='assistant'; message=@{content=$blocks}}
             } elseif ($item.type -eq 'web_search_call' -and $item.status -eq 'completed') {
                 $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name='web.run'})}}
+            } elseif ($item.type -eq 'custom_tool_call' -and $item.input) {
+                # Wrapped clients log one JS script that calls several tools, so there
+                # is no per-call record. Keep the script as the command; the fetch
+                # patterns below then search every cmd form it contains.
+                $script = [string]$item.input
+                $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name='exec'; input=@{command=$script}})}}
             } elseif ($item.type -eq 'function_call') {
                 try { $arguments = $item.arguments | ConvertFrom-Json -ErrorAction Stop } catch { continue }
                 $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name=$item.name; input=@{command=$arguments.cmd}})}}
@@ -92,7 +98,8 @@ try {
                 if ($command) {
                     $isFetchCommand = $command -match '(?i)\b(Invoke-WebRequest|Invoke-RestMethod|iwr|irm|curl|wget)\b' -and $command -match 'https?://'
                     $isGistView = $command -match '(?i)\bgh\s+gist\s+view\b'
-                    if ($isFetchCommand -or $isGistView) {
+                    $isWrappedWebFetch = $command -match '(?i)\bweb(?:__|\.)run\s*\('
+                    if ($isFetchCommand -or $isGistView -or $isWrappedWebFetch) {
                         $sourceFetchSeen = $true
                     }
                 }
