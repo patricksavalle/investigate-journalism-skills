@@ -42,23 +42,30 @@ def skills() -> list[str]:
     return sorted(d.name for d in SKILLS_DIR.iterdir() if (d / "SKILL.md").exists())
 
 
-def load() -> list[dict]:
-    return json.loads(EVAL_SET.read_text(encoding="utf-8"))
+SETS = {"tuning": EVAL_SET, "heldout": EVAL_SET.with_name("trigger-heldout.json")}
 
 
-def check() -> int:
-    items = load()
+def load(split: str = "tuning") -> list[dict]:
+    return json.loads(SETS[split].read_text(encoding="utf-8"))
+
+
+def check(split: str) -> int:
+    items = load(split)
     known = set(skills())
     problems: list[str] = []
 
+    norm = lambda q: " ".join(q.casefold().split())
+    other = {norm(i["query"]) for i in load("tuning")} if split == "heldout" else set()
     seen: set[str] = set()
     for i, it in enumerate(items):
         q = it.get("query", "")
         if not q:
             problems.append(f"[{i}] empty query")
-        if q in seen:
+        if norm(q) in other:
+            problems.append(f"[{i}] also present in tuning set")
+        if norm(q) in seen:
             problems.append(f"[{i}] duplicate query")
-        seen.add(q)
+        seen.add(norm(q))
         target = it.get("should_trigger", ...)
         if target is ...:
             problems.append(f"[{i}] missing should_trigger")
@@ -82,7 +89,7 @@ def check() -> int:
     for p in problems:
         print(f"FAIL: {p}")
     print(
-        f"\n{len(items)} queries — {len(positives)} positive, {len(negatives)} "
+        f"\n{split}: {len(items)} queries — {len(positives)} positive, {len(negatives)} "
         f"negative, {len(known)} skills — "
         + ("all checks passed" if not problems else f"{len(problems)} problem(s)")
     )
@@ -126,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     except (AttributeError, OSError):
         pass
     if args.cmd == "check":
-        return check()
+        return max(check(split) for split in SETS)
     if args.cmd == "coverage":
         return coverage()
     return emit(args.skill)

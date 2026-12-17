@@ -1,6 +1,6 @@
 ---
 name: investigative-reasoning
-description: A structured framework for AI agents to critically analyze events, detect deception, and develop well-reasoned alternative hypotheses.
+description: "Investigate a concrete event by testing competing explanations against its timeline, attributed responsibility and the actors' demonstrated capabilities. Use when specific anomalies have already been named and the question is what explains them. A hunch can be recorded in Phase 0; this skill owns the investigation."
 version: 1.0
 aligned: 2026-05-26
 ---

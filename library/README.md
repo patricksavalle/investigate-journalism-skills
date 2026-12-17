@@ -111,15 +111,6 @@ the fact is not a prediction.
   `investigative-reasoning`. If verdicts move, the Self-Audit was doing more work
   than its position at the end of the report suggests.
 
-## Known gap, not addressed here
+## Standalone policy coverage
 
-No skill's Research Discipline block carries `CLAUDE.md` Rules **8a** (quantified
-effect discipline), **8b** (route before fallback reasoning), or **8c** (causal
-direction burden). `peer-review`, `journalistic-article-review`, and
-`scientific-fact-classification` implement them inside their phases;
-`investigative-reasoning`, `osint-research`, `first-principles-thinking`, and
-`belief-revision` do not implement them anywhere. A skill loaded standalone in
-those four never sees them.
-
-Adding rules is a behaviour change and belongs on a branch with a measurement,
-not in a refactor whose test is that nothing moves.
+The eight analytical skills include the common minimum for quantitative effects (8a) and causal direction (8c). Specialist phases own grading. Rule 8b lives in the routing module. The hunch register and Dutch publisher do not perform independent claim audits.

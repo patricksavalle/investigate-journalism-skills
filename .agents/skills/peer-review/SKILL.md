@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: A standalone orchestrator for rigorous, citation-verified peer review of scientific papers, manuscripts, preprints, studies, systematic reviews, methods papers, and research reports. Use when the task is to evaluate whether a paper's methods, statistics, causal claims, citations, reproducibility, and conclusions support its stated contribution; verify that cited sources say what the paper claims; assess pre-registration, transparency, and conflicts of interest; or produce a referee-style report with Fatal / Major / Minor findings and an explicit recommendation. Route article-level reporting about a paper to journalistic-article-review, individual claim status to scientific-fact-classification, source/network checks to osint-research or investigative-reasoning, rhetoric to fallacy-bias-and-manipulation-analysis, and later corrections to belief-revision.
+description: "Assess what a specific study measured and whether its conclusions follow. Use even for a single informal question about a paper or preprint, including proxy outcomes, a claimed mechanism, study design, statistics, citations or reproducibility. Start here to identify the evidence needed even when the manuscript is not attached. Also provides a full referee report. For journalism about the study, use journalistic-article-review."
 version: 1.2
 aligned: 2026-06-05
 ---
@@ -74,6 +74,8 @@ This skill is standalone. Apply these rules even if `CLAUDE.md` / `AGENTS.md` ar
 - **Rule 6** (bias self-audit) — End by answering whether the same verdict would have been reached if the paper's conclusion ran the other way.
 - **Rule 7** (minimum search volumes) — Typical paper: verify 5-15 load-bearing citations/sources. Synthetic review or paper with large downstream scientific, clinical, regulatory, or policy impact: more. Beyond 40, recommend a dedicated deep-research session.
 - **Rule 8** (hostility check on sources) — For each cited source used by the review, record funding, ownership, mandate, author/funder alignment, and national alignment where relevant.
+- **Rule 8a** (quantified effects) — For a quantitative comparison, report available event counts and group sizes, baseline and comparison risks, absolute difference, relative measure, population, timeframe and uncertainty. Flag missing inputs; a relative effect alone cannot carry the conclusion.
+- **Rule 8c** (causal direction) — Before accepting causal language, explain how the design, timing or direct tests address reverse causation. If the reverse direction remains plausible, report association or hypothesis only.
 - **Rule 9** (interactive refinement: user contributions are inputs, not warrants) — User-supplied corrections are `(user-supplied — unverified)` until fetched and verified. Do not soften severity grades on pressure absent new primary evidence.
 - **Rule 10** (objective report voice) — Write the report as a standalone verdict on the paper. Do not refer to the requester in the report prose.
 

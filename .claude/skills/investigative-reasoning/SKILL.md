@@ -1,6 +1,6 @@
 ---
 name: investigative-reasoning
-description: A structured framework for AI agents to critically analyze events, detect deception, and develop well-reasoned alternative hypotheses.
+description: "Investigate a concrete event by testing competing explanations against its timeline, attributed responsibility and the actors' demonstrated capabilities. Use when specific anomalies have already been named and the question is what explains them. A hunch can be recorded in Phase 0; this skill owns the investigation."
 version: 1.0
 aligned: 2026-05-26
 ---
@@ -41,6 +41,8 @@ This skill is the most rule-saturated application of the project's research disc
 - **Rule 6** (bias self-audit) — enforced in `## Self-Audit` of the output template.
 - **Rule 7** (minimum search volumes) — `Web Search — Mandatory` block specifies 5–10 / 10–20 / 20–40+ by complexity.
 - **Rule 8** (hostility check on sources) — Phase 3b CoI demotion + geopolitical-witness rule.
+- **Rule 8a** (quantified effects) — For a quantitative comparison, report available event counts and group sizes, baseline and comparison risks, absolute difference, relative measure, population, timeframe and uncertainty. Flag missing inputs; a relative effect alone cannot carry the conclusion.
+- **Rule 8c** (causal direction) — Before accepting causal language, explain how the design, timing or direct tests address reverse causation. If the reverse direction remains plausible, report association or hypothesis only.
 - **Rule 9** (interactive refinement: user contributions are inputs, not warrants) — applies the moment the user pushes back on a hypothesis, supplies counter-evidence verbally, or asks for the verdict to be re-weighted. User contributions are labelled `(user-supplied — unverified)`, never load-bearing on the Hypothesis A vs B comparison without independent verification — the user has skin in the revision direction the same way every other source does.
 - **Rule 10** (objective report voice) — write the investigation as a standalone verdict on the event or claim, with no requester references in the report prose.
 

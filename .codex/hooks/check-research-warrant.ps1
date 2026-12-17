@@ -23,7 +23,25 @@ try {
     $entries = @()
     foreach ($line in Get-Content -LiteralPath $tpath -Encoding UTF8) {
         if ([string]::IsNullOrWhiteSpace($line)) { continue }
-        try { $entries += ($line | ConvertFrom-Json -ErrorAction Stop) } catch { continue }
+        try { $entry = $line | ConvertFrom-Json -ErrorAction Stop } catch { continue }
+        if ($entry.type -eq 'response_item') {
+            # Native Codex rollout: normalize once, then apply the same warrant checks.
+            $item = $entry.payload
+            if ($item.type -eq 'message' -and $item.role -eq 'user') {
+                $entries += @{type='user'; message=@{content='prompt'}}
+            } elseif ($item.type -eq 'message' -and $item.role -eq 'assistant' -and
+                      (!$item.channel -or $item.channel -eq 'final')) {
+                $blocks = @(foreach ($part in $item.content) {
+                    if ($part.type -eq 'output_text') { @{type='text'; text=$part.text} }
+                })
+                $entries += @{type='assistant'; message=@{content=$blocks}}
+            } elseif ($item.type -eq 'web_search_call' -and $item.status -eq 'completed') {
+                $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name='web.run'})}}
+            } elseif ($item.type -eq 'function_call') {
+                try { $arguments = $item.arguments | ConvertFrom-Json -ErrorAction Stop } catch { continue }
+                $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name=$item.name; input=@{command=$arguments.cmd}})}}
+            }
+        } else { $entries += $entry }
     }
     if ($entries.Count -eq 0) { exit 0 }
 

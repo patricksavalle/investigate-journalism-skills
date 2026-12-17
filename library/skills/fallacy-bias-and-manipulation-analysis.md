@@ -1,6 +1,6 @@
 ---
 name: fallacy-bias-and-manipulation-analysis
-description: A structured framework for AI agents to analyse text for logical fallacies, cognitive biases, rhetorical manipulation, and other forms of untruthful reasoning.
+description: "Identify rhetorical moves in speech, interviews, debates and written arguments. Use for questions about evasion, framing, manipulation, bias or faulty reasoning, including informal requests about how a speaker answers a question. Start with this skill even when the passage still needs to be requested. For the evidential meaning of a statistic itself, use scientific-fact-classification."
 version: 1.0
 aligned: 2026-05-26
 ---

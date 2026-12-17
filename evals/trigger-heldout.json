@@ -1,0 +1,112 @@
+[
+  {
+    "query": "The ferry operator blames fog, but the harbour log says the sailing was cancelled before the fog rolled in. What explanations fit both records?",
+    "should_trigger": "investigative-reasoning",
+    "why": "Reconcile an event timeline with competing explanations."
+  },
+  {
+    "query": "My notebook from the council meeting is bothering me. I can't put my finger on anything concrete. Help me decide what to look for when I reread it.",
+    "should_trigger": "intuitive-thinking",
+    "why": "Convert a vague impression into a test."
+  },
+  {
+    "query": "In the debate she said, 'Anyone opposing the levy wants the library closed.' What's she doing to the listener there?",
+    "should_trigger": "fallacy-bias-and-manipulation-analysis",
+    "why": "Identify a persuasive move in an utterance."
+  },
+  {
+    "query": "The trial assigned whole classrooms to different lessons but analysed each pupil as an independent observation. Would you trust the paper's confidence intervals?",
+    "should_trigger": "peer-review",
+    "why": "Assess the unit of analysis in a specific study."
+  },
+  {
+    "query": "One group says shorter emergency-room queues mean patients are healthier; another says fewer people can get through the door. What can waiting-time data alone establish?",
+    "should_trigger": "scientific-fact-classification",
+    "why": "Assess the limits of inference from a statistic."
+  },
+  {
+    "query": "The local weekly says the auditor cleared the mayor. The document only covers expenses for one quarter. Can you assess whether the story gives readers a fair account?",
+    "should_trigger": "journalistic-article-review",
+    "why": "Evaluate the news account against its underlying document."
+  },
+  {
+    "query": "Three bidding companies use different trading names. Can you work out from public filings whether the same people own them?",
+    "should_trigger": "osint-research",
+    "why": "Trace ownership from records."
+  },
+  {
+    "query": "Our original finding was that the painting had never left the museum. A newly digitised loan register now lists it abroad in 1983. How much of our finding survives?",
+    "should_trigger": "belief-revision",
+    "why": "Reassess an existing conclusion against new evidence."
+  },
+  {
+    "query": "Our design brief takes for granted that every visitor needs an account. Strip that assumption away: what does an appointment system actually need to know?",
+    "should_trigger": "first-principles-thinking",
+    "why": "Separate necessary requirements from a design convention."
+  },
+  {
+    "query": "Het feitenonderzoek naar de veiling is afgerond; per bewering staan bron en bewijskracht vast. Maak hiervan een Nederlandstalig krantenstuk, met behoud van de onzekerheden.",
+    "should_trigger": "publisher-nl",
+    "why": "Convert completed warranted analysis to Dutch publication prose."
+  },
+  {
+    "query": "The union leaflet calls a payroll correction 'a gift from management'. Pick apart the language they're using to sell that interpretation.",
+    "should_trigger": "fallacy-bias-and-manipulation-analysis",
+    "why": "Analyse the wording, not the underlying payroll figure."
+  },
+  {
+    "query": "Authors of a field experiment dropped every plot where nothing sprouted. Does that exclusion undercut their reported yield advantage?",
+    "should_trigger": "peer-review",
+    "why": "Determine how an exclusion affects a paper's conclusion."
+  },
+  {
+    "query": "People keep saying library visits doubled after fees were abolished, so abolishing fees doubled demand. Is that conclusion justified from the two yearly totals?",
+    "should_trigger": "scientific-fact-classification",
+    "why": "Judge a causal inference without a named paper."
+  },
+  {
+    "query": "Two stations went off air together. The repair tickets name different faults, but both logged a power cut a minute earlier. Walk me through which accounts still fit.",
+    "should_trigger": "investigative-reasoning",
+    "why": "Compare explanations of a concrete incident."
+  },
+  {
+    "query": "Alphabetize this list of interviewees by surname; leave their affiliations as written.",
+    "should_trigger": null,
+    "why": "Mechanical ordering."
+  },
+  {
+    "query": "Put these trial registration numbers in a two-column Markdown table with their titles.",
+    "should_trigger": null,
+    "why": "Formatting rather than methods review."
+  },
+  {
+    "query": "Hoe zeg je 'the reporting deadline has moved' in het Nederlands?",
+    "should_trigger": null,
+    "why": "Short translation rather than publication."
+  },
+  {
+    "query": "Draft a polite email asking the archive what its reading-room hours are.",
+    "should_trigger": null,
+    "why": "Routine correspondence."
+  },
+  {
+    "query": "Count how many times the words 'jobs' and 'growth' occur in this debate transcript.",
+    "should_trigger": null,
+    "why": "Literal counting rather than rhetoric analysis."
+  },
+  {
+    "query": "Give me a regex to extract the year from these bibliography entries.",
+    "should_trigger": null,
+    "why": "Text processing rather than a citation audit."
+  },
+  {
+    "query": "Turn the supplied ferry timetable into a list of Sunday departures.",
+    "should_trigger": null,
+    "why": "Extract listed information without explaining an incident."
+  },
+  {
+    "query": "Copyedit this museum caption for punctuation; keep every factual claim exactly as written.",
+    "should_trigger": null,
+    "why": "Copy editing without a claim audit."
+  }
+]

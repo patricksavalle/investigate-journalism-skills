@@ -1,6 +1,6 @@
 ---
 name: fallacy-bias-and-manipulation-analysis
-description: A structured framework for AI agents to analyse text for logical fallacies, cognitive biases, rhetorical manipulation, and other forms of untruthful reasoning.
+description: "Identify rhetorical moves in speech, interviews, debates and written arguments. Use for questions about evasion, framing, manipulation, bias or faulty reasoning, including informal requests about how a speaker answers a question. Start with this skill even when the passage still needs to be requested. For the evidential meaning of a statistic itself, use scientific-fact-classification."
 version: 1.0
 aligned: 2026-05-26
 ---
@@ -42,6 +42,8 @@ This skill audits text the user supplies; it does not normally fetch sources. Bu
 - **Rule 6** (bias self-audit) — enforced in `## Self-Audit` of the output template.
 - **Rule 7** (minimum search volumes) — applies only when the analyst undertakes outside investigation; otherwise inactive here.
 - **Rule 8** (hostility check on sources) — when the text recruits an authority, name that authority's funding / alignment / mandate alongside the citation.
+- **Rule 8a** (quantified effects) — For a quantitative comparison, report available event counts and group sizes, baseline and comparison risks, absolute difference, relative measure, population, timeframe and uncertainty. Flag missing inputs; a relative effect alone cannot carry the conclusion.
+- **Rule 8c** (causal direction) — Before accepting causal language, explain how the design, timing or direct tests address reverse causation. If the reverse direction remains plausible, report association or hypothesis only.
 - **Rule 9** (interactive refinement: user contributions are inputs, not warrants) — applies the moment the user pushes back on a flag, offers a counter-argument, or supplies "actually, this is what the author meant" framing. User contributions are labelled `(user-supplied — unverified)` and treated as hypotheses to test against the text, never as authority that overrides a flag.
 - **Rule 10** (objective report voice) — write the audit as a standalone verdict on the claim or text, with no requester references in the report prose.
 

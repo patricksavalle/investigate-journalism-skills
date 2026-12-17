@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: A standalone orchestrator for rigorous, citation-verified peer review of scientific papers, manuscripts, preprints, studies, systematic reviews, methods papers, and research reports. Use when the task is to evaluate whether a paper's methods, statistics, causal claims, citations, reproducibility, and conclusions support its stated contribution; verify that cited sources say what the paper claims; assess pre-registration, transparency, and conflicts of interest; or produce a referee-style report with Fatal / Major / Minor findings and an explicit recommendation. Route article-level reporting about a paper to journalistic-article-review, individual claim status to scientific-fact-classification, source/network checks to osint-research or investigative-reasoning, rhetoric to fallacy-bias-and-manipulation-analysis, and later corrections to belief-revision.
+description: "Assess what a specific study measured and whether its conclusions follow. Use even for a single informal question about a paper or preprint, including proxy outcomes, a claimed mechanism, study design, statistics, citations or reproducibility. Start here to identify the evidence needed even when the manuscript is not attached. Also provides a full referee report. For journalism about the study, use journalistic-article-review."
 version: 1.2
 aligned: 2026-06-05
 ---
