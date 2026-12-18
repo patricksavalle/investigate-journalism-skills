@@ -1,8 +1,8 @@
 ---
 name: belief-revision
 description: A structured framework for AI agents to revise a prior verdict, classification, hypothesis, or analysis when new evidence emerges — calibrated against both under-correction (anchoring on the prior) and over-correction (anchoring on novelty or social pressure). Use whenever the task involves updating a previously reached conclusion in light of new information, reconsidering a verdict after primary sources are fetched, deciding whether a contested claim should change classification, integrating a late-breaking piece of evidence into an existing investigation or peer review, or any request to "update this", "revise this", "rethink this in light of X", "does this new evidence change anything", "should I change my mind". Pair with whichever analytical skill produced the prior — this skill takes that output and produces a calibrated revision in its format.
-version: 1.0.0
-aligned: 2026-12-17
+version: 1.1.0
+aligned: 2026-12-18
 ---
 
 # Belief Revision

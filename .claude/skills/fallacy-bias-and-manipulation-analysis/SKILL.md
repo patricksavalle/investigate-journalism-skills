@@ -1,8 +1,8 @@
 ---
 name: fallacy-bias-and-manipulation-analysis
 description: "Identify rhetorical moves in speech, interviews, debates and written arguments. Use for questions about evasion, framing, manipulation, bias or faulty reasoning, including informal requests about how a speaker answers a question. Start with this skill even when the passage still needs to be requested. For the evidential meaning of a statistic itself, use scientific-fact-classification."
-version: 1.0.0
-aligned: 2026-12-17
+version: 1.1.0
+aligned: 2026-12-18
 ---
 
 # Fallacy, Bias & Manipulation Analysis
