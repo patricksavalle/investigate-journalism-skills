@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v1.1.0 — 2026-12-18
+
+Fixes from a review of v1.0.0. No new skills; no change to the skill set or layout.
 
 ### Fixed
 

@@ -1,8 +1,8 @@
 ---
 name: peer-review
 description: "Assess what a specific study measured and whether its conclusions follow. Use even for a single informal question about a paper or preprint, including proxy outcomes, a claimed mechanism, study design, statistics, citations or reproducibility. Start here to identify the evidence needed even when the manuscript is not attached. Also provides a full referee report. For journalism about the study, use journalistic-article-review."
-version: 1.0.0
-aligned: 2026-12-17
+version: 1.1.0
+aligned: 2026-12-18
 ---
 
 # Peer Review

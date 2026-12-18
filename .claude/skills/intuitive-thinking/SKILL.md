@@ -1,8 +1,8 @@
 ---
 name: intuitive-thinking
 description: "Turn a still-unformed hunch into a checkable question. Use as the entry point when the person cannot yet say what observation to test. If they already identify a concrete discrepancy and want an event explained, investigative-reasoning owns the task. Intuition is never evidence."
-version: 1.0.0
-aligned: 2026-12-17
+version: 1.1.0
+aligned: 2026-12-18
 ---
 
 # Intuitive Thinking

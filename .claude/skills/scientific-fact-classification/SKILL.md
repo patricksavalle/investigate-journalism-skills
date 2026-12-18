@@ -1,8 +1,8 @@
 ---
 name: scientific-fact-classification
 description: "Determine what an empirical claim or statistic actually supports. Use when rival interpretations of the same data conflict and the question is which reading is warranted. Start here even if the exact figure or original table must still be requested. Classify claims from fact to assumption, opinion or conjecture; assess evidential strength and uncertainty. For critique of a specific paper's methods use peer-review."
-version: 1.0.0
-aligned: 2026-12-17
+version: 1.1.0
+aligned: 2026-12-18
 ---
 
 # Scientific Fact Classification

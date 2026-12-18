@@ -77,7 +77,7 @@ For Claude Code, paste:
 
 For other runtimes, point your loader at `.claude/skills/` or `.agents/skills/`. You can also copy a single skill folder; every skill is standalone.
 
-To install a fixed release rather than the latest `main`, clone a tag, for example `git clone --branch v1.0.0 https://github.com/patricksavalle/investigate-journalism-skills`. Every `SKILL.md` states its release in the `version` field. Changes per release are in [CHANGELOG.md](./CHANGELOG.md).
+To install a fixed release rather than the latest `main`, clone a tag, for example `git clone --branch v1.1.0 https://github.com/patricksavalle/investigate-journalism-skills`. Every `SKILL.md` states its release in the `version` field. Changes per release are in [CHANGELOG.md](./CHANGELOG.md).
 
 ## For Contributors
 
