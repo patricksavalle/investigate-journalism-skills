@@ -258,6 +258,25 @@ CODEX_CASES: list[tuple] = [
      ("custom_tool_call", "text(await tools.exec_command({cmd:`rg -n Cui .`}))")),
     ("wrapped custom_tool_call: web fetch", SHELL_TEXT, False,
      ("custom_tool_call", 'tools.web__run({open:[{ref_id:"https://example.org"}]})')),
+    ("native function_call: shell tool, argv command", SHELL_TEXT, False,
+     ("tool:shell", json.dumps({"command": ["bash", "-lc", "curl -s https://example.org/f.pdf"]}))),
+    ("native function_call: web search, unparsable arguments", SHELL_TEXT, False,
+     ("tool:web_search", "{not json")),
+]
+
+# Non-shell tools recognised by name. Each runs on both hooks: a tool_use block in
+# the Claude transcript, a native function_call in the Codex rollout. The negative
+# cases pin the matcher's width: a tool that searches something other than the web
+# must not count as a source fetch.
+TOOL_CASES: list[tuple] = [
+    ("prefixed web search tool", SHELL_TEXT, False,
+     ("tool:openrouter_web_search", json.dumps({"query": "pipeline rupture inquiry"}))),
+    ("MCP web fetch tool", SHELL_TEXT, False,
+     ("tool:mcp__fetch__web_fetch", json.dumps({"url": "https://example.org/report"}))),
+    ("local file search, no fetch", SHELL_TEXT, True,
+     ("tool:file_search", json.dumps({"query": "Cui Bono"}))),
+    ("tool-schema search, no fetch", SHELL_TEXT, True,
+     ("tool:ToolSearch", json.dumps({"query": "select:WebSearch"}))),
 ]
 
 
@@ -267,16 +286,25 @@ def invoke(
 ) -> str:
     """Run the hook on a one-turn fixture in the selected runtime format.
 
-    `call` is (form, script) for one shell-tool call: "function_call" is the
-    native Codex record, "custom_tool_call" the wrapped-client record whose
-    input is a JS script. The Claude transcript gets the script as a Bash command.
+    `call` is (form, script) for one tool call: "function_call" is the native
+    Codex shell record, "custom_tool_call" the wrapped-client record whose input
+    is a JS script; the Claude transcript gets the script as a Bash command.
+    "tool:<name>" is any other tool, with `script` as its JSON arguments.
     """
     transcript = workdir / "t.jsonl"
     blocks: list[dict] = [
         {"type": "tool_use", "name": name, "input": {}} for name in tools
     ]
     if call:
-        blocks.append({"type": "tool_use", "name": "Bash", "input": {"command": call[1]}})
+        form, script = call
+        if form.startswith("tool:"):
+            try:
+                args = json.loads(script)
+            except ValueError:
+                args = {}
+            blocks.append({"type": "tool_use", "name": form[5:], "input": args})
+        else:
+            blocks.append({"type": "tool_use", "name": "Bash", "input": {"command": script}})
     blocks.append({"type": "text", "text": text})
     if hook.parent.parent.name == ".codex":
         records = [{"type": "response_item", "payload": {"type": "message", "role": "user",
@@ -287,7 +315,9 @@ def invoke(
                 "type": "web_search_call", "status": "completed"}})
         if call:
             form, script = call
-            if form == "function_call":
+            if form.startswith("tool:"):
+                payload = {"type": "function_call", "name": form[5:], "arguments": script}
+            elif form == "function_call":
                 payload = {"type": "function_call", "name": "exec_command",
                            "arguments": json.dumps({"cmd": script})}
             else:
@@ -346,6 +376,12 @@ def main(argv: list[str]) -> int:
                 name, text, must_block = case[:3]
                 tools = case[3] if len(case) > 3 else ()
                 blocked = invoke(hook, text, workdir, tools)
+                ok = blocked == ("block" if must_block else "allow")
+                failures += not ok
+                mark = "ok  " if ok else "FAIL"
+                print(f"  {mark} decision={blocked:5} want={must_block!s:5}  {name}")
+            for name, text, must_block, call in TOOL_CASES:
+                blocked = invoke(hook, text, workdir, (), call)
                 ok = blocked == ("block" if must_block else "allow")
                 failures += not ok
                 mark = "ok  " if ok else "FAIL"

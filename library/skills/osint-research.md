@@ -87,7 +87,7 @@ Systematic, layered, documented. Log every search with query, engine, date, top 
 | **Search engines** — Google, Bing, DuckDuckGo, Yandex (CIS/Russia, image), Baidu (China), regional | Vary engines — they index differently |
 | **Operators** — `site:`, `inurl:`, `intitle:`, `filetype:`, `intext:`, date, language | One precise dork beats ten vague ones |
 | **Social** — LinkedIn, X, Bluesky, Mastodon, FB, IG, TikTok, YouTube, Reddit, Telegram (public), Discord (public servers only) | Use platform-specific syntax; many have exposed endpoints |
-| **Archives** — web.archive.org, archive.today/ph, Google Cache, common-crawl mirrors | Pages get edited/deleted — archives preserve |
+| **Archives** — web.archive.org, archive.today/ph, common-crawl mirrors | Pages get edited/deleted — archives preserve. Google Cache is retired (links removed early 2024, `cache:` operator dead since September 2024) |
 | **Public records** — courts, business registries, property, voter rolls, FCC/SEC, Companies House (UK), KvK (NL), EDGAR, OpenCorporates | Jurisdiction-specific; flag missing access |
 | **Media** — national, regional, trade, foreign-language press | Foreign press often surfaces buried details |
 | **Specialist registries** — WHOIS history, crt.sh (certificate transparency), GitHub commits, package registries, ASN | Technical/infrastructure targets |
@@ -251,7 +251,7 @@ Deliver in the form requested. Ask what was missing.
 
 The agent has no persistent IP/fingerprint/cookies. The user does. Warn when relevant.
 
-- Don't log in while investigating — use logged-out views or sock-puppet accounts
+- Don't log in while investigating — use logged-out views. Sock-puppet accounts are out of scope: they need a login under a false identity, which the PAI-only constraint excludes
 - Don't click target links while logged into your own accounts
 - Use a clean browser profile for sensitive collection
 - Visiting target's site logs your IP in their server logs — Tor/VPN if attribution is a concern

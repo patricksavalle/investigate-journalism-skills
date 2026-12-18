@@ -60,7 +60,12 @@ try {
                 $toolName = [string]$block.name
                 [void]$toolNames.Add($toolName)
 
-                if ($toolName -in @('WebFetch', 'WebSearch', 'web.run')) {
+                # WebFetch, WebSearch, web.run, and the web_search / web_fetch
+                # tools other runtimes and MCP servers expose under a prefix
+                # (openrouter_web_search, mcp__x__web_search). Deliberately not
+                # any name containing "search": ToolSearch, SearchMemory, and
+                # file_search read nothing from the web.
+                if ($toolName -match '(?i)web[_.\-]?(search|fetch|run)') {
                     $sourceFetchSeen = $true
                 }
 

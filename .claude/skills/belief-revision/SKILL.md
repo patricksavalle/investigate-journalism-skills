@@ -13,7 +13,7 @@ Most belief revision fails on one of two traps: people under-update because the 
 
 ## Activation
 
-Trigger only when explicitly requested: *"update this verdict"*, *"revise this analysis"*, *"new evidence came in — does it change anything?"*, *"should I change my mind?"*, *"rethink this in light of X"*, *"update the classification of Y given Z"*.
+Trigger on requests such as: *"update this verdict"*, *"revise this analysis"*, *"new evidence came in — does it change anything?"*, *"should I change my mind?"*, *"rethink this in light of X"*, *"update the classification of Y given Z"*.
 
 Do not trigger for:
 - First-pass analysis (use the relevant primary skill)
@@ -49,7 +49,7 @@ Belief revision is itself an analytical act. The rules in `CLAUDE.md` / `AGENTS.
 - **Rule 8** (hostility check on sources) — does the new evidence's source have skin in the revision direction?
 - **Rule 8a** (quantified effects) — For a quantitative comparison, report available event counts and group sizes, baseline and comparison risks, absolute difference, relative measure, population, timeframe and uncertainty. Flag missing inputs; a relative effect alone cannot carry the conclusion.
 - **Rule 8c** (causal direction) — Before accepting causal language, explain how the design, timing or direct tests address reverse causation. If the reverse direction remains plausible, report association or hypothesis only.
-- **Rule 9** (interactive refinement: user contributions are inputs, not warrants) — the most consequential rule for this skill. The user's own "new evidence" — whether a fact they assert, a claim they vouch for, or pressure for a particular revision direction — is labelled `(user-supplied — unverified)` and cannot drive a revision until traced to a primary source. The Asymmetric-Warrant Rule binds: `(user-supplied — unverified)` cannot overturn `(traced)` any more than `(memory — unverified)` can. If the user pushes for an Overturned status without supplying a verifiable source, the honest status is Refined (in the parts the unverified input could legitimately reach: open questions, "what would change this") — not Overturned.
+- **Rule 9** (interactive refinement: user contributions are inputs, not warrants) — the most consequential rule for this skill. The user's own "new evidence" — whether a fact they assert, a claim they vouch for, or pressure for a particular revision direction — is labelled `(user-supplied — unverified)` and cannot drive a revision until traced to a primary source. The Asymmetric-Warrant Rule binds: `(user-supplied — unverified)` cannot overturn `(traced)` any more than `(memory — unverified)` can. If the user pushes for an Overturned status without supplying a verifiable source, the honest status is Confirmed at unchanged confidence, with the open questions and "what would change this" widened to record the unverified input — not Overturned, and not Refined, since no sub-claim moved.
 - **Rule 10** (objective report voice) — write the revision as a standalone update to the prior verdict, with no requester references in the report prose.
 
 ## Warrant Labels (Project Standard)
@@ -65,7 +65,7 @@ Use the standard warrant labels:
 | `(user-supplied — unverified)` | Provided during interactive refinement and not verified in-session. Never load-bearing on its own; treat as a hypothesis to test or an input to verify. |
 | `(intuition — unwarranted)` | A gut feeling, anomaly signal, or pattern impression. It may generate hypotheses and search leads. It is never evidence, never load-bearing, and cannot revise, refute, or establish a claim. |
 
-This skill adds one extension: **the revised verdict inherits the lower of (prior verdict's warrant, new evidence's warrant).** Overturning a `(traced)` prior with `(memory — unverified)` or `(user-supplied — unverified)` new evidence is not a calibrated revision; it is anchoring on the most recent thing read or said.
+This skill adds one extension: **a move away from the prior needs new evidence whose warrant is at least as strong as the prior's; the revised claim carries the warrant of the evidence that now supports it.** A `(memory — unverified)` prior confirmed by `(traced)` new evidence becomes `(traced)`; a `(traced)` prior challenged by unverified input keeps its own warrant. Overturning a `(traced)` prior with `(memory — unverified)` or `(user-supplied — unverified)` new evidence is not a calibrated revision; it is anchoring on the most recent thing read or said.
 
 The asymmetric-warrant rule binds especially when the user is the source of the "new evidence":
 
@@ -140,7 +140,7 @@ For each load-bearing claim in the prior:
 
 Combined effect on the headline verdict — **five possible statuses:**
 
-- **Confirmed** — new evidence supports the prior; confidence increases. State the new confidence level.
+- **Confirmed** — the prior stands. Either new evidence supports it and confidence increases (state the new confidence level), or the new input lacked the warrant to move it and confidence is unchanged (say so).
 - **Refined** — prior partly correct; specific sub-claims revised; headline stands. State which sub-claims shifted.
 - **Shifted** — verdict moves to a related but distinct position. State the new position and why the shift is more parsimonious than the prior.
 - **Overturned** — prior verdict no longer supportable. State why — and require this only when new evidence's warrant is at least as strong as the prior's.
