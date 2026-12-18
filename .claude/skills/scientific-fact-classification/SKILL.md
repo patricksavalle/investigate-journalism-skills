@@ -11,7 +11,7 @@ Audit claims to determine their epistemic status. Output: calibrated confidence 
 
 ## Activation
 
-Trigger only when explicitly requested: *"is X a fact?"*, *"weigh the evidence for Y"*, *"classify these claims"*, *"distinguish fact from assumption"*, *"is this scientific?"*, *"how well-supported is this?"*, *"is this objective?"*, *"has this been proven?"*.
+Trigger on requests such as: *"is X a fact?"*, *"weigh the evidence for Y"*, *"classify these claims"*, *"distinguish fact from assumption"*, *"is this scientific?"*, *"how well-supported is this?"*, *"is this objective?"*, *"has this been proven?"*.
 
 ## Pairs With
 
@@ -398,6 +398,7 @@ Each claim gets a label on **two axes**: evidence strength + warrant type (Phase
 - **(deferred, fragile)** — deferred but Phase 6c failure modes apply (funder capture, ideological capture, prestige cascade, replication crisis, etc.); state which
 - **(memory — unverified)** — recalled from training data, not verified this session; never load-bearing without an explicit "this could be wrong" caveat
 - **(user-supplied — unverified)** — supplied by the requester and not verified in-session; use only as a hypothesis to test
+- **(intuition — unwarranted)** — a hunch, anomaly signal, or pattern impression; may generate leads, never evidence, cannot establish or refute a claim
 - **(mixed)** — part traced, part deferred; state which is which
 
 **7c. Consensus-specific labels** (when a prior comes from the consensus mechanism rather than evidence the reader can follow):

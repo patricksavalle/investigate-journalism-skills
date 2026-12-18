@@ -82,8 +82,8 @@ state how a fetch had to happen.
 "pre-search", "pre-review", "pre-classification", and "pre-revision" hypothesis
 registration in different skills. It is one rule. The names now come from
 `CLAUDE.md`'s own section headings; what each skill does about it is unchanged,
-verbatim. `journalistic-article-review` keeps its Rule 0 through the optional
-`rule0` slot.
+verbatim. `journalistic-article-review` keeps its Rule 0a (retrieval gate)
+through the optional `rule0` slot.
 
 Two skills used `- **Rule 1 — Name.** binding`; six used
 `- **Rule 1** (name) — binding`. The second form won on count, and it separates

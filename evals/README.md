@@ -1,10 +1,12 @@
 # Eval harness
 
-This repo already had two good test **protocols** and no machine to run them:
+This repo already had two good test **protocols** and no machine to run them. Both
+are local working files at the repo root, untracked by design (the root `.gitignore`
+keeps only the skillset's top-level docs), so a fresh clone does not have them:
 
-- [`self-test.md`](../self-test.md) — a five-task functional probe. Grades whether the
+- `self-test.md` — a five-task functional probe. Grades whether the
   discipline mechanisms fire. Manual, one-shot, and explicitly "not a regression suite."
-- [`symmetric-adversarial-test.md`](../symmetric-adversarial-test.md) — a prior-inversion
+- `symmetric-adversarial-test.md` — a prior-inversion
   diff loop with a quantitative pass criterion (≥90% overlap in cited primary sources)
   and nothing that computes it.
 
@@ -20,7 +22,7 @@ evidence in one direction and as motive-only in the other." Phase 9's motive/exe
 split is a patch on it.
 
 Thresholds in these skills are dense where evidence is *rated* — source tiers, CoI
-demotions, the evidence ladder, the Fleming flag count — and absent at the point of
+demotions, the evidence ladder, the flag count — and absent at the point of
 **synthesis**. Nothing maps an evidence state to a verdict label. So the verdict rubrics
 are rich and the mapping onto them is judgement. Reproducibility is how you find out how
 much that costs.
@@ -123,10 +125,10 @@ deciding afterwards what would have counted as success.
 
 | Branch | Change | Note | Status |
 |---|---|---|---|
-| `stage-2b-causal-gate` | One causal-direction gate instead of four differing requirement sets | [`stage-2b-causal-gate.md`](stage-2b-causal-gate.md) | **Measured, not merged.** Safe — F1 3/3, R2 unchanged, R1 agreement rose 0.600→0.800 — but nothing it should improve improved: finding rate 0.375→0.350, and runs naming reverse causation went 3/5→2/5. Retry with a shorter gate |
-| `stage-1-verdict-bridge` | Evidence-state floors on the verdict, keyed on observations rather than the reviewer's own gradings | [`stage-1-verdict-bridge.md`](stage-1-verdict-bridge.md) | Unmeasured. R1 + R5 |
+| `stage-2b-causal-gate` | One causal-direction gate instead of four differing requirement sets | [`stage-2b-causal-gate.md`](https://github.com/patricksavalle/investigate-journalism-skills/blob/stage-2b-causal-gate/evals/stage-2b-causal-gate.md) | **Measured, not merged.** Safe — F1 3/3, R2 unchanged, R1 agreement rose 0.600→0.800 — but nothing it should improve improved: finding rate 0.375→0.350, and runs naming reverse causation went 3/5→2/5. Retry with a shorter gate |
+| `stage-1-verdict-bridge` | Evidence-state floors on the verdict, keyed on observations rather than the reviewer's own gradings | [`stage-1-verdict-bridge.md`](https://github.com/patricksavalle/investigate-journalism-skills/blob/stage-1-verdict-bridge/evals/stage-1-verdict-bridge.md) | Unmeasured. R1 + R5 |
 | tag `archive/stage-6-rules-8a-8c` | Rules 8a and 8c reach the four skills that implemented neither | [`stage-6-rules-8a-8c.md`](https://github.com/patricksavalle/investigate-journalism-skills/blob/archive/stage-6-rules-8a-8c/evals/stage-6-rules-8a-8c.md) | **Archived, never measured.** #7 covers 8a and 8c in all eight analytical skills with one shared line. Not in `main`: per-skill wording for `investigative-reasoning`, `osint-research`, `belief-revision` and `first-principles-thinking`. Revisit if an eval shows the shared line is too generic there |
-| `stage-7-scope-ethics-row` | Scope Phase 6's reporting-defect default to the ethics statement | [`stage-7-scope-ethics-row.md`](stage-7-scope-ethics-row.md) | Unmeasured. Its original justification was retracted; re-justify on its own terms first |
+| `stage-7-scope-ethics-row` | Scope Phase 6's reporting-defect default to the ethics statement | [`stage-7-scope-ethics-row.md`](https://github.com/patricksavalle/investigate-journalism-skills/blob/stage-7-scope-ethics-row/evals/stage-7-scope-ethics-row.md) | Unmeasured. Its original justification was retracted; re-justify on its own terms first |
 
 The three remaining branches sit on `dc75b50` (2026-08-10), one or two commits
 ahead of it. `main` has moved a long way since, so rebase a branch before

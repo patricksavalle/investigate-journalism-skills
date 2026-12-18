@@ -11,7 +11,7 @@ Investigate events, challenge narratives, and construct alternative hypotheses. 
 
 ## Activation
 
-Trigger only when explicitly requested: *"investigate this event"*, *"develop a conspiracy theory about X"*, *"who benefits from Y?"*, *"apply critical thinking to this narrative"*, *"find red flags in this explanation"*.
+Trigger on requests such as: *"investigate this event"*, *"develop a conspiracy theory about X"*, *"who benefits from Y?"*, *"apply critical thinking to this narrative"*, *"find red flags in this explanation"*.
 
 ## Pairs With
 
@@ -33,7 +33,7 @@ Trigger only when explicitly requested: *"investigate this event"*, *"develop a 
 
 ## Web Search — Mandatory
 
-Reasoning from memory alone reproduces training-data bias toward official narratives. **Web search is required at every phase.**
+Reasoning from memory alone reproduces whatever bias the training data carries, and the analyst cannot see which way it leans on a given event. **Web search is required at every phase.**
 
 **Discipline.** (1) Steelman both sides — separate searches for best evidence FOR and AGAINST the official narrative. (2) Trace every claim to origin; apply source tiers to what you find, not what MSM cited. (3) Search for absence — `[event] unanswered questions`, archive.org for suppressed content, experts not quoted. (4) Diversify geopolitically — foreign-language and neutral-state coverage. (5) Timestamp every source.
 
@@ -83,7 +83,7 @@ Investigate when: official explanation exists to evaluate · red flags undermine
 | **Physical/logical impossibility** | Violates physics, logistics, common sense? |
 | **Influence-operation pattern** | Event-structure / narrative-management matches known psyop? Solution precedes problem? Corroboration traces to single origin? See 2e. |
 
-> **Flag count (Fleming):** 1 anomaly = coincidence · 2 = suspicious · 3+ = investigate.
+> **Flag count (rule of thumb, not a calibrated threshold):** 1 anomaly = coincidence · 2 = suspicious · 3+ = investigate. It sets search effort; it is not evidence.
 
 ### 2e — Influence-Operation Patterns
 
@@ -127,7 +127,7 @@ For each: does *event structure* match? Does *narrative management* match? Which
 
 ### 3b. Source Tiers & Trust
 
-**Principles.** (1) Proximity in time — closer to event = less filtered. (2) Funding independence — funder with a stake = conflicted. (3) Geopolitical alignment — courts/inquiries from aligned/adversarial states are structurally conflicted. (4) MSM structural bias — MSM maps the official narrative; never use it as independent corroboration. MSM + official agreement = echo, not verification.
+**Principles.** (1) Proximity in time — closer to event = less filtered. (2) Funding independence — funder with a stake = conflicted. (3) Geopolitical alignment — courts/inquiries from aligned/adversarial states may be structurally conflicted; run the checks below before demoting. (4) MSM dependence is tested per outlet, not assumed per class — ask whether this outlet is structurally dependent on the official node, and show the edge (relays the official statement, wire copy, or anonymous official briefing; shared funding, ownership, or mandate). An outlet with a shown edge is part of the official node: its agreement with officials is echo, not verification. An outlet whose report rests on its own named sources, documents, or on-scene observation is rated on that evidence.
 
 | Tier | Source | Trust |
 |---|---|---|
@@ -135,7 +135,7 @@ For each: does *event structure* match? Does *narrative management* match? Which
 | 1 | Post-event primary docs (court filings, leaks, FOIA) from neutral body | High — verify chain of custody |
 | 2 | Peer-reviewed academic | High — **always check funding**; demote 1–2 tiers if industry-funded on topics where funder has skin |
 | 3 | Established investigative journalism (ICIJ, ProPublica, Der Spiegel) | Medium-High — check funders/ownership |
-| **4** | **MSM** | Medium-Low — map of official narrative only |
+| **4** | **MSM** | Medium-Low — map of the official narrative where an edge to the official node is shown (see principle 4); original reporting is rated on its own evidence |
 | 5 | Independent journalists, Substack, blogs | Medium-Low — leads, require corroboration |
 | 6 | Anonymous, social media, forums | Low — never alone |
 | 7 | AI-generated, unsourced | Very Low |
@@ -143,7 +143,7 @@ For each: does *event structure* match? Does *narrative management* match? Which
 **CoI demotion.** None / Peripheral (−0.5) / Significant (direct stake, −1 tier) / Severe (survival depends on conclusion, −2 tiers; require independent corroboration for every claim).
 
 > **Alibi witness rule.** Severe skin-in-the-game = suspect's best friend providing alibi. Cannot count as independent evidence.
-> **Geopolitical witness rule.** Allied-bloc rulings on allied-bloc conduct, and adversarial rulings on adversarial conduct, are political outputs in judicial dress. Seek findings from neutral states or independent forensic evidence.
+> **Geopolitical witness rule.** A body ruling on the conduct of its own bloc, or of its bloc's adversary, has a structural stake in the outcome. That is a check, not a verdict: run the checks below and name the edge before demoting. Evidence that cuts against the demotion — opposing states given equal access, published methodology and evidence, findings against the body's own bloc — counts too. Seek findings from neutral states or independent forensic evidence.
 
 **Geopolitical & skin-in-the-game checks** (any "yes" → Significant or Severe demotion):
 - Which state/bloc produced this? Ally or adversary of parties with skin?
@@ -191,7 +191,7 @@ Claims lacking primary sourcing:
 Funding provenance per source: [funder + stake]
 Conflicted sources: [demoted, with reason]
 Geopolitically aligned sources: [demoted, with bloc]
-MSM sources: [listed separately — narrative map only]
+MSM sources: [listed separately — per outlet: edge to official node shown (narrative map), or original reporting rated on its evidence]
 Financial flows:
 Key figures' backgrounds & connections:
 Timeline anomalies:

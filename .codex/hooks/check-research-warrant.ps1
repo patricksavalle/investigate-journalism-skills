@@ -44,8 +44,17 @@ try {
                 $script = [string]$item.input
                 $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name='exec'; input=@{command=$script}})}}
             } elseif ($item.type -eq 'function_call') {
-                try { $arguments = $item.arguments | ConvertFrom-Json -ErrorAction Stop } catch { continue }
-                $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name=$item.name; input=@{command=$arguments.cmd}})}}
+                # Record the call even when its arguments do not parse: a web
+                # search tool is recognised by name below, whatever it was given.
+                try { $arguments = $item.arguments | ConvertFrom-Json -ErrorAction Stop } catch { $arguments = $null }
+                # exec_command passes the shell line as `cmd`; the older shell
+                # tool passes `command`, as a string or an argv array.
+                $cmd = ''
+                if ($arguments) {
+                    if ($arguments.cmd) { $cmd = [string]$arguments.cmd }
+                    elseif ($arguments.command) { $cmd = (@($arguments.command) | ForEach-Object { [string]$_ }) -join ' ' }
+                }
+                $entries += @{type='assistant'; message=@{content=@(@{type='tool_use'; name=$item.name; input=@{command=$cmd}})}}
             }
         } else { $entries += $entry }
     }
@@ -84,7 +93,12 @@ try {
                 $toolName = [string]$block.name
                 [void]$toolNames.Add($toolName)
 
-                if ($toolName -in @('WebFetch', 'WebSearch', 'web.run')) {
+                # WebFetch, WebSearch, web.run, and the web_search / web_fetch
+                # tools other runtimes and MCP servers expose under a prefix
+                # (openrouter_web_search, mcp__x__web_search). Deliberately not
+                # any name containing "search": ToolSearch, SearchMemory, and
+                # file_search read nothing from the web.
+                if ($toolName -match '(?i)web[_.\-]?(search|fetch|run)') {
                     $sourceFetchSeen = $true
                 }
 

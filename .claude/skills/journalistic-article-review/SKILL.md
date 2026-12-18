@@ -58,7 +58,7 @@ If no skill clearly owns the gap, reason from first principles and explicit warr
 
 This skill is standalone. Apply these rules even if `CLAUDE.md` / `AGENTS.md` are not loaded:
 
-- **Rule 0** (original article retrieval gate) — Before Phase 0, fetch and inspect the original article under review, or use the complete article text supplied in-session. If the original article cannot be found or inspected after reasonable retrieval attempts, stop the review. Do not reconstruct the article from search snippets, summaries, quoted fragments, commentary, archive metadata, or secondary reporting.
+- **Rule 0a** (original article retrieval gate) — Before Phase 0, fetch and inspect the original article under review, or use the complete article text supplied in-session. If the original article cannot be found or inspected after reasonable retrieval attempts, stop the review. Do not reconstruct the article from search snippets, summaries, quoted fragments, commentary, archive metadata, or secondary reporting.
 - **Rule 1** (pre-search hypothesis registration) — Before searching, write the article's apparent thesis, the strongest alternative interpretation, and the main ways the article could be right or misleading.
 - **Rule 2** (steelman from primary literature) — For any criticised person, institution, claim, or contested position, fetch its own primary statement or strongest advocate source, not only critics' summaries.
 - **Rule 3** (primary before secondary) — If the article characterises a paper, court filing, dataset, speech, report, post, image, or document, fetch that primary item before relying on the article's characterisation.

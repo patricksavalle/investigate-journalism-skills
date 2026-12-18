@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `osint-research`: OPSEC no longer suggests sock-puppet accounts, which the
+  PAI-only constraint excludes. Google Cache dropped from the archive list; it is
+  retired.
+- `investigative-reasoning`, `fallacy-bias-and-manipulation-analysis`,
+  `scientific-fact-classification`, `belief-revision`: "Trigger only when
+  explicitly requested" replaced by "Trigger on requests such as", matching the
+  descriptions and the routing sets.
+- `investigative-reasoning`: MSM demotion and the geopolitical witness rule are
+  now checks earned per source (show the edge to the official node), not verdicts
+  on a source class. The memory warning no longer asserts a direction of
+  training-data bias. The flag count is labelled a rule of thumb.
+- `belief-revision`: the revised claim carries the warrant of the evidence that
+  now supports it; "lower of the two" gave a traced confirmation a memory label.
+  Unverified input that moves nothing now yields Confirmed at unchanged
+  confidence, not Refined.
+- `journalistic-article-review`: the retrieval gate is Rule 0a, as in
+  `AGENTS.md`.
+- `scientific-fact-classification`: Phase 7b lists `(intuition — unwarranted)`.
+- Stop hooks: any `web_search` / `web_fetch` tool counts as a source fetch, by
+  name pattern (`openrouter_web_search`, MCP fetch tools). The Codex hook also
+  reads the shell tool's `command` argument and keeps calls whose arguments do
+  not parse. Regression cases pin both directions.
+- `evals/README.md`: no dead links to untracked local files or parked-branch
+  notes.
+
 ## v1.0.0 — 2026-12-17
 
 First tagged release. Earlier installs were untagged snapshots of `main`.

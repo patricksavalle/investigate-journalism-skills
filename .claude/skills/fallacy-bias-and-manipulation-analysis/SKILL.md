@@ -11,7 +11,7 @@ Audit natural-language text — articles, speeches, op-eds, ads, scientific clai
 
 ## Activation
 
-Trigger only when explicitly requested: *"analyse for fallacies"*, *"find the cognitive biases"*, *"audit this reasoning"*, *"is this propaganda?"*, *"what rhetorical tricks"*, *"stress-test this argument"*, *"find the manipulation"*.
+Trigger on requests such as: *"analyse for fallacies"*, *"find the cognitive biases"*, *"audit this reasoning"*, *"is this propaganda?"*, *"what rhetorical tricks"*, *"stress-test this argument"*, *"find the manipulation"*.
 
 ## Pairs With
 

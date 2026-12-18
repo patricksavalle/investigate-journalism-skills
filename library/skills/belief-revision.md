@@ -13,7 +13,7 @@ Most belief revision fails on one of two traps: people under-update because the 
 
 ## Activation
 
-Trigger only when explicitly requested: *"update this verdict"*, *"revise this analysis"*, *"new evidence came in — does it change anything?"*, *"should I change my mind?"*, *"rethink this in light of X"*, *"update the classification of Y given Z"*.
+Trigger on requests such as: *"update this verdict"*, *"revise this analysis"*, *"new evidence came in — does it change anything?"*, *"should I change my mind?"*, *"rethink this in light of X"*, *"update the classification of Y given Z"*.
 
 Do not trigger for:
 - First-pass analysis (use the relevant primary skill)
@@ -102,7 +102,7 @@ For each load-bearing claim in the prior:
 
 Combined effect on the headline verdict — **five possible statuses:**
 
-- **Confirmed** — new evidence supports the prior; confidence increases. State the new confidence level.
+- **Confirmed** — the prior stands. Either new evidence supports it and confidence increases (state the new confidence level), or the new input lacked the warrant to move it and confidence is unchanged (say so).
 - **Refined** — prior partly correct; specific sub-claims revised; headline stands. State which sub-claims shifted.
 - **Shifted** — verdict moves to a related but distinct position. State the new position and why the shift is more parsimonious than the prior.
 - **Overturned** — prior verdict no longer supportable. State why — and require this only when new evidence's warrant is at least as strong as the prior's.
